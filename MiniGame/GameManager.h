@@ -62,7 +62,7 @@ private:
     DifficultyLevel currentDifficulty = DifficultyLevel::MEDIUM;
     DifficultyConfig currentConfig;
 
-    void declareData();
+    bool declareData();
 public:
    
 

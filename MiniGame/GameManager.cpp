@@ -27,14 +27,14 @@ DifficultyLevel GameManager::getDifficulty()const {
 void GameManager::setDifficulty(DifficultyLevel difficulty) {
     currentDifficulty = difficulty;
 }
-void GameManager::declareData() {
+bool GameManager::declareData() {
    //Declaring different objects
    //Enemy types
 
     std::ifstream enemyJsonFile("Enemies.json");
     if (!enemyJsonFile.is_open()) {
         std::cerr << "Error: could not open Enemies.json\n";
-        return;
+        return false;
     }
     else {
         json enemiesData;
@@ -43,7 +43,7 @@ void GameManager::declareData() {
         }
         catch (const json::parse_error& e) {
             std::cerr << "JSON parsing error: " << e.what() << "\n";
-            return;
+            return false;
         }
         if (enemiesData.is_object() && enemiesData.contains("enemies") && enemiesData["enemies"].is_array())
         {
@@ -147,6 +147,9 @@ void GameManager::declareData() {
             //cout << "HARD\n";
         }
     }
+
+
+    return true;
     /*
         cout << currentConfig.easyNum << "\n";
         cout << currentConfig.medNum << "\n";
@@ -155,7 +158,9 @@ void GameManager::declareData() {
 }
 void GameManager::run() {
     chooseDifficulty();
-    declareData();
+    if (!declareData()) {
+        return;
+    }
     playerCreation();
     cout << "[BONUS FOR PLAYING ALPHA]\n";
     cout << "Adding 100$\n";
