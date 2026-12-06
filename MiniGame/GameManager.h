@@ -6,7 +6,6 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include <array>
 
 enum class DifficultyLevel {
     EASY,

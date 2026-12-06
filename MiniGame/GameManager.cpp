@@ -12,7 +12,6 @@
 #include <utility>
 #include <memory>
 #include <fstream>
-#include <array>
 #include <nlohmann/json.hpp>
 
 using json = nlohmann::json;
@@ -28,28 +27,30 @@ void GameManager::setDifficulty(DifficultyLevel difficulty) {
     currentDifficulty = difficulty;
 }
 bool GameManager::declareData() {
-   //Declaring different objects
-   //Enemy types
+   //Declaring data here
 
-    std::ifstream enemyJsonFile("Enemies.json");
-    if (!enemyJsonFile.is_open()) {
+   //Opening and reading enemies data from JSON file
+    std::ifstream enemyJsonFile("Data/Enemies.json");
+    if (!enemyJsonFile.is_open()) { //Checking if there's an error in opening
         std::cerr << "Error: could not open Enemies.json\n";
         return false;
     }
     else {
         json enemiesData;
         try {
-            enemiesData = json::parse(enemyJsonFile);
-        }
+            enemiesData = json::parse(enemyJsonFile); // Trying to parse file to json object
+        } 
         catch (const json::parse_error& e) {
             std::cerr << "JSON parsing error: " << e.what() << "\n";
             return false;
         }
+        // Now checking if json file has right stuff inside so then we start getting data
         if (enemiesData.is_object() && enemiesData.contains("enemies") && enemiesData["enemies"].is_array())
         {
-            for (const auto& enemyData : enemiesData["enemies"]) {
+            for (const auto& enemyData : enemiesData["enemies"]) { // loop in json array
                 std::string difficultyText = enemyData["difficulty"].get<std::string>();
-                DifficultyLevel difficulty;
+                DifficultyLevel difficulty; 
+                // in json difficulty is string, in MINIGAME DifficultyLevel is enum class so we're converting it
                 if (difficultyText == "easy")
                     difficulty = DifficultyLevel::EASY;
                 else if (difficultyText == "medium")
@@ -60,6 +61,7 @@ bool GameManager::declareData() {
                     std::cerr << "Error: Unknown difficulty level in Enemies.json\n";
                     continue;
                 }
+                // now we get values by keys in json and add it in the vector as Enemy class so that we call enemy constructor 
                 enemies.emplace_back(
                     enemyData["id"].get<int>(),
                     enemyData["name"].get<std::string>(),
@@ -102,28 +104,28 @@ bool GameManager::declareData() {
     //enemies = { rat, spider, rogue, skeleton, zombie, goblin, barbarian, bear, juggernaut, knight, dragon, demon };
 
     //Weapon types
-    Weapon fists = Weapon(WeaponIndex::Fists,"Fists", 10, 20, 5, 0, 0, false); //0
-    Weapon knife = Weapon(WeaponIndex::Knife,"Knife", 20, 30, 5, 25, 1, false);//1
-    Weapon machete = Weapon(WeaponIndex::Machete, "Machete", 25, 35, 10, 85, 6, false);//2
-    Weapon axe = Weapon(WeaponIndex::Axe, "Axe", 35, 45, 35, 150, 7, false);//3
-    Weapon hammer = Weapon(WeaponIndex::Hammer, "Hammer", 20, 40, 33, 95, 7, false);//4
-    Weapon sword = Weapon(WeaponIndex::Sword, "Sword", 40, 55, 25, 200, 10, false);//5
-    Weapon bow = Weapon(WeaponIndex::Bow, "Bow", 25, 60, 65, 250, 15, false);//6
-    Weapon katana = Weapon(WeaponIndex::Katana, "Katana", 50, 75, 50, 400, 20, false);//7
-    Weapon shotgun = Weapon(WeaponIndex::Shotgun, "Shotgun", 30, 90, 1, 600, 25, false);//8
-    Weapon firestf = Weapon(WeaponIndex::FireStaff, "Fire staff", 50, 70, 50, 750, 25, false);//9
-    Weapon lightsaber = Weapon(WeaponIndex::LightSaber, "Light Saber", 67, 80, 25, 800, 25, false);//10
-    Weapon deadlystf = Weapon(WeaponIndex::DeadStaff, "Deadly staff", 50, 200, 67, 1500, 50, false);//11
+    Weapon fists = Weapon(WeaponId::Fists,"Fists", 10, 20, 5, 0, 0, false); //0
+    Weapon knife = Weapon(WeaponId::Knife,"Knife", 20, 30, 5, 25, 1, false);//1
+    Weapon machete = Weapon(WeaponId::Machete, "Machete", 25, 35, 10, 85, 6, false);//2
+    Weapon axe = Weapon(WeaponId::Axe, "Axe", 35, 45, 35, 150, 7, false);//3
+    Weapon hammer = Weapon(WeaponId::Hammer, "Hammer", 20, 40, 33, 95, 7, false);//4
+    Weapon sword = Weapon(WeaponId::Sword, "Sword", 40, 55, 25, 200, 10, false);//5
+    Weapon bow = Weapon(WeaponId::Bow, "Bow", 25, 60, 65, 250, 15, false);//6
+    Weapon katana = Weapon(WeaponId::Katana, "Katana", 50, 75, 50, 400, 20, false);//7
+    Weapon shotgun = Weapon(WeaponId::Shotgun, "Shotgun", 30, 90, 1, 600, 25, false);//8
+    Weapon firestf = Weapon(WeaponId::FireStaff, "Fire staff", 50, 70, 50, 750, 25, false);//9
+    Weapon lightsaber = Weapon(WeaponId::LightSaber, "Light Saber", 67, 80, 25, 800, 25, false);//10
+    Weapon deadlystf = Weapon(WeaponId::DeadStaff, "Deadly staff", 50, 200, 67, 1500, 50, false);//11
 
     weapons = { fists, knife, machete, axe, hammer, sword, bow, katana, shotgun, firestf, lightsaber, deadlystf };
 
     //Player types
-    Player empty = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Fists)], 0, "New character");
-    Player bandit = Player(1, 50, &weapons[static_cast<int>(WeaponIndex::Knife)], 0, "Bandit");
-    Player punchman = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Fists)], 1, "Punchman");
-    Player archer = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Bow)], 0, "Archer");
-    Player lumberjack = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Axe)], 0, "Lumberjack");
-    Player robber = Player(1, 100, &weapons[static_cast<int>( WeaponIndex::Fists)], 0, "Robber");
+    Player empty = Player(1, 0, &weapons[static_cast<int>(WeaponId::Fists)], 0, "New character");
+    Player bandit = Player(1, 50, &weapons[static_cast<int>(WeaponId::Knife)], 0, "Bandit");
+    Player punchman = Player(1, 0, &weapons[static_cast<int>(WeaponId::Fists)], 1, "Punchman");
+    Player archer = Player(1, 0, &weapons[static_cast<int>(WeaponId::Bow)], 0, "Archer");
+    Player lumberjack = Player(1, 0, &weapons[static_cast<int>(WeaponId::Axe)], 0, "Lumberjack");
+    Player robber = Player(1, 100, &weapons[static_cast<int>( WeaponId::Fists)], 0, "Robber");
 
     players = { empty, bandit, punchman, archer, lumberjack, robber };
     currentConfig.easyNum = 0;

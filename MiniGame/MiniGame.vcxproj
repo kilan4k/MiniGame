@@ -157,8 +157,9 @@
     <ClInclude Include="Weapon.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Enemies.json" />
+    <None Include="Data\Enemies.json" />
     <None Include="packages.config" />
+    <None Include="Data\Weapons.json" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

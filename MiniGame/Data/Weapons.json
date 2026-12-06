@@ -1,0 +1,127 @@
+{
+  "weapons": [
+    {
+      "id": 1,
+      "name": "fists",
+      "minDamage": 10,
+      "maxDamage": 20,
+      "critChance": 5,
+      "price": 0,
+      "lvlRequired": 0
+
+    },
+    {
+      "id": 2,
+      "name": "knife",
+      "minDamage": 20,
+      "maxDamage": 30,
+      "critChance": 5,
+      "price": 25,
+      "lvlRequired": 1
+
+    },
+    {
+      "id": 3,
+      "name": "machete",
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChance": 10,
+      "price": 85,
+      "lvlRequired": 5
+
+    },
+    {
+      "id": 4,
+      "name": "axe",
+      "minDamage": 35,
+      "maxDamage": 45,
+      "critChance": 35,
+      "price": 150,
+      "lvlRequired": 7
+
+    },
+    {
+      "id": 5,
+      "name": "hammer",
+      "minDamage": 20,
+      "maxDamage": 40,
+      "critChance": 33,
+      "price": 95,
+      "lvlRequired": 7
+
+    },
+    {
+      "id": 6,
+      "name": "sword",
+      "minDamage": 40,
+      "maxDamage": 55,
+      "critChance": 25,
+      "price": 200,
+      "lvlRequired": 10
+
+    },
+    {
+      "id": 7,
+      "name": "bow",
+      "minDamage": 25,
+      "maxDamage": 60,
+      "critChance": 65,
+      "price": 250,
+      "lvlRequired": 15
+
+    }
+    {
+      "id": 8,
+      "name": "katana",
+      "minDamage": 50,
+      "maxDamage": 75,
+      "critChance": 50,
+      "price": 400,
+      "lvlRequired": 15
+
+    },
+    {
+      "id": 9,
+      "name": "shotgun",
+      "minDamage": 30,
+      "maxDamage": 90,
+      "critChance": 20,
+      "price": 600,
+      "lvlRequired": 20
+
+    },
+    {
+      "id": 10,
+      "name": "fire staff",
+      "minDamage": 55,
+      "maxDamage": 75,
+      "critChance": 75,
+      "price": 750,
+      "lvlRequired": 20
+
+    },
+    {
+      "id": 11,
+      "name": "light saber",
+      "minDamage": 67,
+      "maxDamage": 80,
+      "critChance": 25,
+      "price": 800,
+      "lvlRequired": 20
+
+    },
+    {
+      "id": 12,
+      "name": "deadly staff",
+      "minDamage": 50,
+      "maxDamage": 200,
+      "critChance": 67,
+      "price": 1500,
+      "lvlRequired": 25
+
+    }
+
+  ]
+
+
+}
