@@ -11,8 +11,10 @@
 #include <limits>
 #include <utility>
 #include <memory>
-#include <array>
+#include <fstream>
+#include <nlohmann/json.hpp>
 
+using json = nlohmann::json;
 using std::cout, std::cin, std::string, std::endl, std::vector, std::array;
 
 GameManager::GameManager() {}
@@ -24,50 +26,157 @@ DifficultyLevel GameManager::getDifficulty()const {
 void GameManager::setDifficulty(DifficultyLevel difficulty) {
     currentDifficulty = difficulty;
 }
-void GameManager::declareData() {
-   //Declaring different objects
-   //Enemy types
+bool GameManager::declareData() {
+   //Declaring data here
 
+   //Opening and reading enemies data from JSON file
+    std::ifstream enemyJsonFile("Data/Enemies.json");
+    if (!enemyJsonFile.is_open()) { //Checking if there's an error in opening
+        std::cerr << "Error: could not open Enemies.json\n";
+        return false;
+    }
+    else {
+        json enemiesData;
+        try {
+            enemiesData = json::parse(enemyJsonFile); // Trying to parse file to json object
+        } 
+        catch (const json::parse_error& e) {
+            std::cerr << "JSON enemy parsing error: " << e.what() << "\n";
+            return false;
+        }
+        // Now checking if json file has right stuff inside so then we start getting data
+        if (enemiesData.is_object() && enemiesData.contains("enemies") && enemiesData["enemies"].is_array())
+        {
+            for (const auto& enemyData : enemiesData["enemies"]) { // loop in json array
+                std::string difficultyText = enemyData["difficulty"].get<std::string>();
+                DifficultyLevel difficulty; 
+                // in json difficulty is string, in MINIGAME DifficultyLevel is enum class so we're converting it
+                if (difficultyText == "easy")
+                    difficulty = DifficultyLevel::EASY;
+                else if (difficultyText == "medium")
+                    difficulty = DifficultyLevel::MEDIUM;
+                else if (difficultyText == "hard")
+                    difficulty = DifficultyLevel::HARD;
+                else {
+                    std::cerr << "Error: Unknown difficulty level in Enemies.json\n";
+                    continue;
+                }
+                // now we get values by keys in json and add it in the vector as Enemy class so that we call enemy constructor 
+                enemies.emplace_back(
+                    enemyData["id"].get<int>(),
+                    enemyData["name"].get<std::string>(),
+                    enemyData["defaultHp"].get<int>(),
+                    enemyData["minDamage"].get<int>(),
+                    enemyData["maxDamage"].get<int>(),
+                    enemyData["critChance"].get<int>(),
+                    enemyData["armor"].get<int>(),
+                    enemyData["money"].get<int>(),
+                    enemyData["xpReward"].get<int>(),
+                    difficulty
+                );
+            }
+            enemyJsonFile.close();
+        }
+        else {
+            std::cerr << "JSON enemy error: " << "\n";
+            return 1;
+        }
+
+
+    }
+    //Opening and reading weapons data from JSON file
+    std::ifstream weaponJsonFile("Data/Weapons.json");
+
+    if (!weaponJsonFile.is_open()) { //Checking if there's an error in opening
+        std::cerr << "Error: Could not open Weapons.json\n";
+        return false;
+    }
+    else {
+        json weaponsData;
+        try {
+            weaponsData = json::parse(weaponJsonFile);// Trying to parse file to json object
+        }
+        catch (const json::parse_error& e) {
+            std::cerr << "JSON weapon parsing error: " << e.what() << "\n";
+            return false;
+        }
+        // Now checking if json file has right stuff inside so then we start getting data
+        if (weaponsData.is_object() && weaponsData.contains("weapons") && weaponsData["weapons"].is_array()) {
+            // now we get values by keys in json and add it in the vector as Weapon class so that we call weapon constructor 
+            for (const auto& weaponData : weaponsData["weapons"]) {
+                weapons.emplace_back(
+                    weaponData["id"].get<int>(),
+                    weaponData["name"].get<std::string>(),
+                    weaponData["minDamage"].get<int>(),
+                    weaponData["maxDamage"].get<int>(),
+                    weaponData["critChance"].get<int>(),
+                    weaponData["price"].get<int>(),
+                    weaponData["lvlRequired"].get<int>()
+                );
+            }
+        }
+        else {
+            std::cerr << "JSON enemy error: " << "\n";
+            return 1;
+        }
+        weaponJsonFile.close();
+    }
+
+
+
+
+
+
+
+    
+    /*
+    // legacy code
     Enemy rat = Enemy(EnemyIndex::Rat,"Rat", 25*currentConfig.enemyHpMultiplier, 5, 10, 10, 0, 10, 10, DifficultyLevel::EASY); // 0
     Enemy spider = Enemy(EnemyIndex::Spider, "Spider", 50 * currentConfig.enemyHpMultiplier, 15, 25, 50, 0, 20, 20, DifficultyLevel::EASY);// 1
     Enemy rogue = Enemy(EnemyIndex::Rogue, "Rogue", 75 * currentConfig.enemyHpMultiplier, 25, 35, 15, 0, 20, 20, DifficultyLevel::EASY);// 2
     Enemy skeleton = Enemy(EnemyIndex::Skeleton, "Skeleton", 75 * currentConfig.enemyHpMultiplier, 20, 30, 60, 0, 30, 30, DifficultyLevel::EASY);// 3
     Enemy zombie = Enemy(EnemyIndex::Zombie, "Zombie", 100 * currentConfig.enemyHpMultiplier, 20, 30, 15, 1, 30, 30, DifficultyLevel::EASY);// 4
     Enemy goblin = Enemy(EnemyIndex::Goblin, "Goblin", 75 * currentConfig.enemyHpMultiplier, 30, 40, 10, 0, 50, 30, DifficultyLevel::EASY);// 5
-    Enemy barbarian = Enemy(EnemyIndex::Barbarian, "Barbarian", 100 * currentConfig.enemyHpMultiplier, 20, 40, 5, 1, 60, 50, DifficultyLevel::NORMAL);// 6
-    Enemy bear = Enemy(EnemyIndex::Bear, "Bear", 75 * currentConfig.enemyHpMultiplier, 40, 70, 25, 2, 105, 75, DifficultyLevel::NORMAL);// 7
-    Enemy juggernaut = Enemy(EnemyIndex::Juggernaut, "Juggernaut", 250 * currentConfig.enemyHpMultiplier, 15, 20, 10, 3, 100, 100, DifficultyLevel::NORMAL);// 8
+    Enemy barbarian = Enemy(EnemyIndex::Barbarian, "Barbarian", 100 * currentConfig.enemyHpMultiplier, 20, 40, 5, 1, 60, 50, DifficultyLevel::MEDIUM);// 6
+    Enemy bear = Enemy(EnemyIndex::Bear, "Bear", 75 * currentConfig.enemyHpMultiplier, 40, 70, 25, 2, 105, 75, DifficultyLevel::MEDIUM);// 7
+    Enemy juggernaut = Enemy(EnemyIndex::Juggernaut, "Juggernaut", 250 * currentConfig.enemyHpMultiplier, 15, 20, 10, 3, 100, 100, DifficultyLevel::MEDIUM);// 8
     Enemy knight = Enemy(EnemyIndex::Knight, "Knight", 150 * currentConfig.enemyHpMultiplier, 40, 65, 25, 2, 150, 100, DifficultyLevel::HARD);// 9
     Enemy dragon = Enemy(EnemyIndex::Dragon, "Dragon", 300 * currentConfig.enemyHpMultiplier, 30, 60, 35, 1, 200, 120, DifficultyLevel::HARD);// 10
     Enemy demon = Enemy(EnemyIndex::Demon, "Demon", 400 * currentConfig.enemyHpMultiplier, 60, 100, 40, 1, 240, 200, DifficultyLevel::HARD);// 11
-
     enemies = { rat, spider, rogue, skeleton, zombie, goblin, barbarian, bear, juggernaut, knight, dragon, demon };
 
     //Weapon types
-    Weapon fists = Weapon(WeaponIndex::Fists,"Fists", 10, 20, 5, 0, 0, false); //0
-    Weapon knife = Weapon(WeaponIndex::Knife,"Knife", 20, 30, 5, 25, 1, false);//1
-    Weapon machete = Weapon(WeaponIndex::Machete, "Machete", 25, 35, 10, 85, 6, false);//2
-    Weapon axe = Weapon(WeaponIndex::Axe, "Axe", 35, 45, 35, 150, 7, false);//3
-    Weapon hammer = Weapon(WeaponIndex::Hammer, "Hammer", 20, 40, 33, 95, 7, false);//4
-    Weapon sword = Weapon(WeaponIndex::Sword, "Sword", 40, 55, 25, 200, 10, false);//5
-    Weapon bow = Weapon(WeaponIndex::Bow, "Bow", 25, 60, 65, 250, 15, false);//6
-    Weapon katana = Weapon(WeaponIndex::Katana, "Katana", 50, 75, 50, 400, 20, false);//7
-    Weapon shotgun = Weapon(WeaponIndex::Shotgun, "Shotgun", 30, 90, 1, 600, 25, false);//8
-    Weapon firestf = Weapon(WeaponIndex::FireStaff, "Fire staff", 50, 70, 50, 750, 25, false);//9
-    Weapon lightsaber = Weapon(WeaponIndex::LightSaber, "Light Saber", 67, 80, 25, 800, 25, false);//10
-    Weapon deadlystf = Weapon(WeaponIndex::DeadStaff, "Deadly staff", 50, 200, 67, 1500, 50, false);//11
+    Weapon fists = Weapon(WeaponId::Fists,"Fists", 10, 20, 5, 0, 0, false); //0
+    Weapon knife = Weapon(WeaponId::Knife,"Knife", 20, 30, 5, 25, 1, false);//1
+    Weapon machete = Weapon(WeaponId::Machete, "Machete", 25, 35, 10, 85, 6, false);//2
+    Weapon axe = Weapon(WeaponId::Axe, "Axe", 35, 45, 35, 150, 7, false);//3
+    Weapon hammer = Weapon(WeaponId::Hammer, "Hammer", 20, 40, 33, 95, 7, false);//4
+    Weapon sword = Weapon(WeaponId::Sword, "Sword", 40, 55, 25, 200, 10, false);//5
+    Weapon bow = Weapon(WeaponId::Bow, "Bow", 25, 60, 65, 250, 15, false);//6
+    Weapon katana = Weapon(WeaponId::Katana, "Katana", 50, 75, 50, 400, 20, false);//7
+    Weapon shotgun = Weapon(WeaponId::Shotgun, "Shotgun", 30, 90, 1, 600, 25, false);//8
+    Weapon firestf = Weapon(WeaponId::FireStaff, "Fire staff", 50, 70, 50, 750, 25, false);//9
+    Weapon lightsaber = Weapon(WeaponId::LightSaber, "Light Saber", 67, 80, 25, 800, 25, false);//10
+    Weapon deadlystf = Weapon(WeaponId::DeadStaff, "Deadly staff", 50, 200, 67, 1500, 50, false);//11
 
     weapons = { fists, knife, machete, axe, hammer, sword, bow, katana, shotgun, firestf, lightsaber, deadlystf };
 
+    */
     //Player types
-    Player empty = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Fists)], 0, "New character");
-    Player bandit = Player(1, 50, &weapons[static_cast<int>(WeaponIndex::Knife)], 0, "Bandit");
-    Player punchman = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Fists)], 1, "Punchman");
-    Player archer = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Bow)], 0, "Archer");
-    Player lumberjack = Player(1, 0, &weapons[static_cast<int>(WeaponIndex::Axe)], 0, "Lumberjack");
-    Player robber = Player(1, 100, &weapons[static_cast<int>( WeaponIndex::Fists)], 0, "Robber");
+    Player empty = Player(1, 0, getWeaponById(1), 0, "New character");
+    Player bandit = Player(1, 50, getWeaponById(2), 0, "Bandit");
+    Player punchman = Player(1, 0, getWeaponById(1), 1, "Punchman");
+    Player archer = Player(1, 0, getWeaponById(7), 0, "Archer");
+    Player lumberjack = Player(1, 0, getWeaponById(4), 0, "Lumberjack");
+    Player robber = Player(1, 100, getWeaponById(1), 0, "Robber");
 
     players = { empty, bandit, punchman, archer, lumberjack, robber };
+
+
+
+
+
+
     currentConfig.easyNum = 0;
     currentConfig.medNum = 0;
     currentConfig.hardNum = 0;
@@ -79,7 +188,7 @@ void GameManager::declareData() {
             //cout << "EASY\n" << enemy.getName() << "\n";
 
         }
-        else if (enemy.getDifficulty() == DifficultyLevel::NORMAL) {
+        else if (enemy.getDifficulty() == DifficultyLevel::MEDIUM) {
             currentConfig.medNum++;
             currentConfig.hardNum++;
             //cout << "NORMAL\n";
@@ -89,6 +198,9 @@ void GameManager::declareData() {
             //cout << "HARD\n";
         }
     }
+
+
+    return true;
     /*
         cout << currentConfig.easyNum << "\n";
         cout << currentConfig.medNum << "\n";
@@ -97,9 +209,11 @@ void GameManager::declareData() {
 }
 void GameManager::run() {
     chooseDifficulty();
-    declareData();
+    if (!declareData()) { // if there is any error when we declared data then we end the program
+        return;
+    }
     playerCreation();
-    cout << "[BONUS FOR PLAYING ALPHA]\n";
+    cout << "[BONUS FOR PLAYING]\n";
     cout << "Adding 100$\n";
     myPlayer->addMoney(100);
     bool LeavingGame = false;
@@ -342,7 +456,7 @@ void GameManager::playerCreation() {// creating player's character
                         cout << "Welcome to this dangerous world, " << nickname << " and I wish you good luck on this journey!\n\n";
                         myPlayer = std::make_unique<Player>(character.getLevel(), character.getMoney(), character.getCurrentWeapon(), character.getArmor(), nickname);
                         myPlayer->getCurrentWeapon()->setIsBought(true);
-                        myPlayer->addWeaponToInventory(character.getCurrentWeapon());
+                        myPlayer->addWeaponToInventory(character.getCurrentWeapon()->getId());
                         std::cout << "-------------------------------------------\n";
                         break;
                     }
@@ -382,7 +496,7 @@ void GameManager::printEnemyCatalogue()const { // Printing every enemy in game j
                 difficultyS = "Easy";
                 engageChance = static_cast<float>(currentConfig.easyEnemyChance) / static_cast<float>(currentConfig.easyNum);
                 break;
-            case DifficultyLevel::NORMAL:
+            case DifficultyLevel::MEDIUM:
                 difficultyS = "Normal";
                 engageChance = static_cast<float>(currentConfig.medEnemyChance) / static_cast<float>(currentConfig.medNum);
                 break;
@@ -442,7 +556,7 @@ void GameManager::printPlayerStats()const { // Printing player stats
     cout << "| Current HP: " << myPlayer->getHp() << "\n";
     cout << "| Max HP: " << myPlayer->getMaxHp() << "\n";
     cout << "| Level: " << myPlayer->getLevel() << "\n";
-    cout << "| Equipped Weapon: " << myPlayer->getCurrentWeapon()->getName() << "\n";
+    cout << "| Equipped Weapon: " << myPlayer->getCurrentWeapon()->getName()<< "\n";
     cout << "| Damage: " << myPlayer->getMinDamage() << "-" << myPlayer->getMaxDamage() << "\n";
     cout << "| Kills: " << myPlayer->getKills() << "\n";
     cout << "| Armor class: " << myPlayer->getArmor() << "\n";
@@ -479,8 +593,9 @@ void GameManager::inventorySystem() {
         cout << "\nYou're in inventory menu.\nType '-1' to leave this menu\nType number of weapon or its name to choose it";
         {
             int i = 1;
-            for (auto weapon : myPlayer->getInventory()) {
+            for (const auto& weaponId : myPlayer->getInventory()) {
                 cout << "\n-------------------------------------------\n";
+                Weapon *weapon = getWeaponById(weaponId);
                 cout << i++ << ". " << weapon->getName();
                 if (*weapon == *myPlayer->getCurrentWeapon()) {
                     cout << ". This weapon is equipped now!";
@@ -499,7 +614,8 @@ void GameManager::inventorySystem() {
             }
             else {
 
-                for (Weapon*& weapon : myPlayer->getInventory()) {
+                for (const auto& weaponId : myPlayer->getInventory()) {
+                    Weapon *weapon = getWeaponById(weaponId);
                     if (toLowerString(choice) == toLowerString(weapon->getName()) or choice == std::to_string(i)) {
                         isFound = true;
                         if (*weapon == *myPlayer->getCurrentWeapon()) {
@@ -528,6 +644,7 @@ void GameManager::inventorySystem() {
 
     cout << "-------------------------------------------\n";
 }
+
 void GameManager::openShop() {
     cout << "\n\n\n==================================================\n";
     cout << "                     WEAPON SHOP";
@@ -590,7 +707,7 @@ void GameManager::openShop() {
                                 myPlayer->spendMoney(weapon.getPrice());
                                 myPlayer->setCurrentWeapon(&weapon);
                                 cout << "Successfully bought " << weapon.getName() << " for " << weapon.getPrice() << "$\nThis weapon is now equipped. (if you want to change equipped weapon, go to inventory from menu)\n";
-                                myPlayer->addWeaponToInventory(&weapon);
+                                myPlayer->addWeaponToInventory(weapon.getId());
                                 break;
                             }
                             else if (toLowerString(choice) == "n") {
@@ -693,7 +810,7 @@ void GameManager::chooseDifficulty() {
             break;
         case '2':
         case 'N':
-            setDifficulty(DifficultyLevel::NORMAL);
+            setDifficulty(DifficultyLevel::MEDIUM);
             currentConfig = NORMAL_CONFIG;
             isChosen = true;
             break;
@@ -709,4 +826,13 @@ void GameManager::chooseDifficulty() {
         }
     }
     cout << "You have succesfully chosen " << currentConfig.difficultyName << " difficulty!\n";
+}
+
+Weapon* GameManager::getWeaponById(int id) {
+    for (auto& weapon : weapons) {
+        if (weapon.getId() == id) {
+            return &weapon;
+        }
+    }
+    return nullptr;
 }

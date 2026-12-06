@@ -3,10 +3,6 @@
 #include "functions.h"
 #include "GameManager.h"
 #include "Player.h"
-#include <vector>
-#include <string>
-#include <iostream>
-using std::cout, std::cin, std::string, std::endl, std::vector;
 
 int main()
 { 

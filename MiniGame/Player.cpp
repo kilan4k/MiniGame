@@ -174,10 +174,10 @@ void Player::HealPlayer(float healCostMultiplier) {
 }
 
 
-std::vector<Weapon*>& Player::getInventory() {
+std::vector<int>& Player::getInventory() {
 	return inventory;
 }
-const std::vector<Weapon*>& Player::getInventory() const {
+const std::vector<int>& Player::getInventory() const {
 	return inventory;
 }
 
@@ -194,8 +194,8 @@ int Player::getArmorPrice(short armorClass) const{
 	return armorClass * armorClass * 100;
 }
 
-void Player::addWeaponToInventory(Weapon* weapon) {
-	inventory.push_back(weapon);
+void Player::addWeaponToInventory(int id) {
+	inventory.push_back(id);
 }
 std::string Player::getName()const { return name; }
 void Player::setName(string sName) { name = sName; }

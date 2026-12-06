@@ -8,7 +8,7 @@ class Player
 {
 private:
 	Weapon* currentWeapon;
-	std::vector<Weapon*> inventory;
+	std::vector<int> inventory;
 	short armor;
 	int level;
 	float maxHp = 100;
@@ -47,10 +47,10 @@ public:
 	bool isAlive()const;
 
 
-	const std::vector<Weapon*>& getInventory() const;
-	std::vector<Weapon*>& getInventory();
+	const std::vector<int>& getInventory() const;
+	std::vector<int>& getInventory();
 
-	void addWeaponToInventory(Weapon* weapon);
+	void addWeaponToInventory(int id);
 	std::string getName()const;
 	void setName(std::string sName);
 	float getMaxHp()const;

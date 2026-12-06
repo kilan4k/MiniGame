@@ -1,0 +1,161 @@
+{
+  "enemies": [
+    {
+      "id": 1,
+      "name": "rat",
+      "defaultHp": 25,
+      "minDamage": 5,
+      "maxDamage": 10,
+      "critChance": 10,
+      "armor": 0,
+      "money": 10,
+      "xpReward": 10,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 2,
+      "name": "spider",
+      "defaultHp": 50,
+      "minDamage": 15,
+      "maxDamage": 25,
+      "critChance": 50,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 3,
+      "name": "rogue",
+      "defaultHp": 75,
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChance": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 4,
+      "name": "skeleton",
+      "defaultHp": 75,
+      "minDamage": 20,
+      "maxDamage": 30,
+      "critChance": 60,
+      "armor": 0,
+      "money": 30,
+      "xpReward": 30,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 5,
+      "name": "zombie",
+      "defaultHp": 100,
+      "minDamage": 20,
+      "maxDamage": 30,
+      "critChance": 15,
+      "armor": 1,
+      "money": 30,
+      "xpReward": 30,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 6,
+      "name": "goblin",
+      "defaultHp": 75,
+      "minDamage": 30,
+      "maxDamage": 40,
+      "critChance": 10,
+      "armor": 0,
+      "money": 50,
+      "xpReward": 30,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 7,
+      "name": "barbarian",
+      "defaultHp": 100,
+      "minDamage": 20,
+      "maxDamage": 40,
+      "critChance": 5,
+      "armor": 1,
+      "money": 60,
+      "xpReward": 50,
+      "difficulty": "medium"
+    },
+
+    {
+      "id": 8,
+      "name": "bear",
+      "defaultHp": 75,
+      "minDamage": 40,
+      "maxDamage": 70,
+      "critChance": 25,
+      "armor": 2,
+      "money": 105,
+      "xpReward": 75,
+      "difficulty": "medium"
+    },
+
+    {
+      "id": 9,
+      "name": "juggernaut",
+      "defaultHp": 250,
+      "minDamage": 15,
+      "maxDamage": 20,
+      "critChance": 10,
+      "armor": 3,
+      "money": 100,
+      "xpReward": 100,
+      "difficulty": "medium"
+    },
+
+    {
+      "id": 10,
+      "name": "knight",
+      "defaultHp": 150,
+      "minDamage": 40,
+      "maxDamage": 65,
+      "critChance": 25,
+      "armor": 2,
+      "money": 150,
+      "xpReward": 100,
+      "difficulty": "hard"
+    },
+
+    {
+      "id": 11,
+      "name": "dragon",
+      "defaultHp": 300,
+      "minDamage": 30,
+      "maxDamage": 60,
+      "critChance": 35,
+      "armor": 1,
+      "money": 200,
+      "xpReward": 120,
+      "difficulty": "hard"
+    },
+
+    {
+      "id": 12,
+      "name": "demon",
+      "defaultHp": 400,
+      "minDamage": 60,
+      "maxDamage": 100,
+      "critChance": 40,
+      "armor": 1,
+      "money": 240,
+      "xpReward": 200,
+      "difficulty": "hard"
+    }
+
+  ]
+
+}
