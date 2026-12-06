@@ -1,0 +1,179 @@
+{
+  "enemies": [
+    {
+      "id": 1,
+      "name": "rat",
+      "defaultHp": 25,
+      "minDamage": 5,
+      "maxDamage": 10,
+      "critChange": 10,
+      "armor": 0,
+      "money": 10,
+      "xpReward": 10,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 1,
+      "name": "rat",
+      "defaultHp": 25,
+      "minDamage": 5,
+      "maxDamage": 10,
+      "critChange": 10,
+      "armor": 0,
+      "money": 10,
+      "xpReward": 10,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 2,
+      "name": "spider",
+      "defaultHp": 50,
+      "minDamage": 15,
+      "maxDamage": 25,
+      "critChange": 50,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 3,
+      "name": "rogue",
+      "defaultHp": 75,
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChange": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 4,
+      "name": "skeleton",
+      "defaultHp": 75,
+      "minDamage": 20,
+      "maxDamage": 30,
+      "critChange": 60,
+      "armor": 0,
+      "money": 30,
+      "xpReward": 30,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 5,
+      "name": "zombie",
+      "defaultHp": 100,
+      "minDamage": 20,
+      "maxDamage": 30,
+      "critChange": 15,
+      "armor": 1,
+      "money": 30,
+      "xpReward": 30,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 6,
+      "name": "goblin",
+      "defaultHp": 75,
+      "minDamage": 30,
+      "maxDamage": 40,
+      "critChange": 10,
+      "armor": 0,
+      "money": 50,
+      "xpReward": 30,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 7,
+      "name": "barbarian",
+      "defaultHp": 100,
+      "minDamage": ,
+      "maxDamage": 35,
+      "critChange": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 3,
+      "name": "rogue",
+      "defaultHp": 75,
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChange": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 3,
+      "name": "rogue",
+      "defaultHp": 75,
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChange": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 3,
+      "name": "rogue",
+      "defaultHp": 75,
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChange": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 3,
+      "name": "rogue",
+      "defaultHp": 75,
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChange": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+    {
+      "id": 3,
+      "name": "rogue",
+      "defaultHp": 75,
+      "minDamage": 25,
+      "maxDamage": 35,
+      "critChange": 15,
+      "armor": 0,
+      "money": 20,
+      "xpReward": 20,
+      "difficulty": "easy"
+    },
+
+
+
+
+  ]
+
+
+
+}
