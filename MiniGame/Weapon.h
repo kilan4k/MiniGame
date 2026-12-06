@@ -22,7 +22,7 @@ public:
 		return name != other.name;
 	}
 
-	Weapon(int  id, std::string name, int minDamage,	int maxDamage,	short critChance,	int price,	int lvlReq,	bool isBought);
+	Weapon(int  id, std::string name, int minDamage,	int maxDamage,	short critChance,	int price,	int lvlReq);
 	const int getId()const;
 	std::string getName() const;
 	int getMinDMG() const;

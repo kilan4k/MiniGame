@@ -41,7 +41,7 @@ bool GameManager::declareData() {
             enemiesData = json::parse(enemyJsonFile); // Trying to parse file to json object
         } 
         catch (const json::parse_error& e) {
-            std::cerr << "JSON parsing error: " << e.what() << "\n";
+            std::cerr << "JSON enemy parsing error: " << e.what() << "\n";
             return false;
         }
         // Now checking if json file has right stuff inside so then we start getting data
@@ -73,7 +73,6 @@ bool GameManager::declareData() {
                     enemyData["money"].get<int>(),
                     enemyData["xpReward"].get<int>(),
                     difficulty
-
                 );
             }
             enemyJsonFile.close();
@@ -82,11 +81,47 @@ bool GameManager::declareData() {
 
     }
 
+    std::ifstream weaponJsonFile("Data/Weapons.json");
+
+    if (!weaponJsonFile.is_open()) {
+        std::cerr << "Error: Could not open Weapons.json\n";
+        return false;
+    }
+    else {
+        json weaponsData;
+        try {
+            weaponsData = json::parse(weaponJsonFile);
+        }
+        catch (const json::parse_error& e) {
+            std::cerr << "JSON weapon parsing error: " << e.what() << "\n";
+            return false;
+        }
+        if (weaponsData.is_object() && weaponsData.contains("weapons") && weaponsData["weapons"].is_array()) {
+            // now we get values by keys in json and add it in the vector as Weapon class so that we call weapon constructor 
+            for (const auto& weaponData : weaponsData["enemies"]) {
+                weapons.emplace_back(
+                    weaponData["id"].get<int>(),
+                    weaponData["name"].get<std::string>(),
+                    weaponData["minDamage"].get<int>(),
+                    weaponData["maxDamage"].get<int>(),
+                    weaponData["critChance"].get<int>(),
+                    weaponData["price"].get<int>(),
+                    weaponData["lvlRequired"].get<int>()
+                );
+            }
+        }
+        weaponJsonFile.close();
+    }
 
 
 
 
+
+
+
+    
     /*
+    // legacy code
     Enemy rat = Enemy(EnemyIndex::Rat,"Rat", 25*currentConfig.enemyHpMultiplier, 5, 10, 10, 0, 10, 10, DifficultyLevel::EASY); // 0
     Enemy spider = Enemy(EnemyIndex::Spider, "Spider", 50 * currentConfig.enemyHpMultiplier, 15, 25, 50, 0, 20, 20, DifficultyLevel::EASY);// 1
     Enemy rogue = Enemy(EnemyIndex::Rogue, "Rogue", 75 * currentConfig.enemyHpMultiplier, 25, 35, 15, 0, 20, 20, DifficultyLevel::EASY);// 2
@@ -99,9 +134,7 @@ bool GameManager::declareData() {
     Enemy knight = Enemy(EnemyIndex::Knight, "Knight", 150 * currentConfig.enemyHpMultiplier, 40, 65, 25, 2, 150, 100, DifficultyLevel::HARD);// 9
     Enemy dragon = Enemy(EnemyIndex::Dragon, "Dragon", 300 * currentConfig.enemyHpMultiplier, 30, 60, 35, 1, 200, 120, DifficultyLevel::HARD);// 10
     Enemy demon = Enemy(EnemyIndex::Demon, "Demon", 400 * currentConfig.enemyHpMultiplier, 60, 100, 40, 1, 240, 200, DifficultyLevel::HARD);// 11
-    */
-
-    //enemies = { rat, spider, rogue, skeleton, zombie, goblin, barbarian, bear, juggernaut, knight, dragon, demon };
+    enemies = { rat, spider, rogue, skeleton, zombie, goblin, barbarian, bear, juggernaut, knight, dragon, demon };
 
     //Weapon types
     Weapon fists = Weapon(WeaponId::Fists,"Fists", 10, 20, 5, 0, 0, false); //0
@@ -128,6 +161,13 @@ bool GameManager::declareData() {
     Player robber = Player(1, 100, &weapons[static_cast<int>( WeaponId::Fists)], 0, "Robber");
 
     players = { empty, bandit, punchman, archer, lumberjack, robber };
+    */
+
+
+
+
+
+
     currentConfig.easyNum = 0;
     currentConfig.medNum = 0;
     currentConfig.hardNum = 0;
