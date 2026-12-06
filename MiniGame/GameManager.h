@@ -84,6 +84,7 @@ public:
     void openShop();
     void armorShop();
     void chooseDifficulty();
+    Weapon* getWeaponById(int id);
 
 };
 

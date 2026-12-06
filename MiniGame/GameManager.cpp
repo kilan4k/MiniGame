@@ -77,28 +77,33 @@ bool GameManager::declareData() {
             }
             enemyJsonFile.close();
         }
+        else {
+            std::cerr << "JSON enemy error: " << "\n";
+            return 1;
+        }
 
 
     }
-
+    //Opening and reading weapons data from JSON file
     std::ifstream weaponJsonFile("Data/Weapons.json");
 
-    if (!weaponJsonFile.is_open()) {
+    if (!weaponJsonFile.is_open()) { //Checking if there's an error in opening
         std::cerr << "Error: Could not open Weapons.json\n";
         return false;
     }
     else {
         json weaponsData;
         try {
-            weaponsData = json::parse(weaponJsonFile);
+            weaponsData = json::parse(weaponJsonFile);// Trying to parse file to json object
         }
         catch (const json::parse_error& e) {
             std::cerr << "JSON weapon parsing error: " << e.what() << "\n";
             return false;
         }
+        // Now checking if json file has right stuff inside so then we start getting data
         if (weaponsData.is_object() && weaponsData.contains("weapons") && weaponsData["weapons"].is_array()) {
             // now we get values by keys in json and add it in the vector as Weapon class so that we call weapon constructor 
-            for (const auto& weaponData : weaponsData["enemies"]) {
+            for (const auto& weaponData : weaponsData["weapons"]) {
                 weapons.emplace_back(
                     weaponData["id"].get<int>(),
                     weaponData["name"].get<std::string>(),
@@ -109,6 +114,10 @@ bool GameManager::declareData() {
                     weaponData["lvlRequired"].get<int>()
                 );
             }
+        }
+        else {
+            std::cerr << "JSON enemy error: " << "\n";
+            return 1;
         }
         weaponJsonFile.close();
     }
@@ -152,16 +161,16 @@ bool GameManager::declareData() {
 
     weapons = { fists, knife, machete, axe, hammer, sword, bow, katana, shotgun, firestf, lightsaber, deadlystf };
 
+    */
     //Player types
-    Player empty = Player(1, 0, &weapons[static_cast<int>(WeaponId::Fists)], 0, "New character");
-    Player bandit = Player(1, 50, &weapons[static_cast<int>(WeaponId::Knife)], 0, "Bandit");
-    Player punchman = Player(1, 0, &weapons[static_cast<int>(WeaponId::Fists)], 1, "Punchman");
-    Player archer = Player(1, 0, &weapons[static_cast<int>(WeaponId::Bow)], 0, "Archer");
-    Player lumberjack = Player(1, 0, &weapons[static_cast<int>(WeaponId::Axe)], 0, "Lumberjack");
-    Player robber = Player(1, 100, &weapons[static_cast<int>( WeaponId::Fists)], 0, "Robber");
+    Player empty = Player(1, 0, getWeaponById(1), 0, "New character");
+    Player bandit = Player(1, 50, getWeaponById(2), 0, "Bandit");
+    Player punchman = Player(1, 0, getWeaponById(1), 1, "Punchman");
+    Player archer = Player(1, 0, getWeaponById(7), 0, "Archer");
+    Player lumberjack = Player(1, 0, getWeaponById(4), 0, "Lumberjack");
+    Player robber = Player(1, 100, getWeaponById(1), 0, "Robber");
 
     players = { empty, bandit, punchman, archer, lumberjack, robber };
-    */
 
 
 
@@ -200,11 +209,11 @@ bool GameManager::declareData() {
 }
 void GameManager::run() {
     chooseDifficulty();
-    if (!declareData()) {
+    if (!declareData()) { // if there is any error when we declared data then we end the program
         return;
     }
     playerCreation();
-    cout << "[BONUS FOR PLAYING ALPHA]\n";
+    cout << "[BONUS FOR PLAYING]\n";
     cout << "Adding 100$\n";
     myPlayer->addMoney(100);
     bool LeavingGame = false;
@@ -447,7 +456,7 @@ void GameManager::playerCreation() {// creating player's character
                         cout << "Welcome to this dangerous world, " << nickname << " and I wish you good luck on this journey!\n\n";
                         myPlayer = std::make_unique<Player>(character.getLevel(), character.getMoney(), character.getCurrentWeapon(), character.getArmor(), nickname);
                         myPlayer->getCurrentWeapon()->setIsBought(true);
-                        myPlayer->addWeaponToInventory(character.getCurrentWeapon());
+                        myPlayer->addWeaponToInventory(character.getCurrentWeapon()->getId());
                         std::cout << "-------------------------------------------\n";
                         break;
                     }
@@ -547,7 +556,7 @@ void GameManager::printPlayerStats()const { // Printing player stats
     cout << "| Current HP: " << myPlayer->getHp() << "\n";
     cout << "| Max HP: " << myPlayer->getMaxHp() << "\n";
     cout << "| Level: " << myPlayer->getLevel() << "\n";
-    cout << "| Equipped Weapon: " << myPlayer->getCurrentWeapon()->getName() << "\n";
+    cout << "| Equipped Weapon: " << myPlayer->getCurrentWeapon()->getName()<< "\n";
     cout << "| Damage: " << myPlayer->getMinDamage() << "-" << myPlayer->getMaxDamage() << "\n";
     cout << "| Kills: " << myPlayer->getKills() << "\n";
     cout << "| Armor class: " << myPlayer->getArmor() << "\n";
@@ -584,8 +593,9 @@ void GameManager::inventorySystem() {
         cout << "\nYou're in inventory menu.\nType '-1' to leave this menu\nType number of weapon or its name to choose it";
         {
             int i = 1;
-            for (auto weapon : myPlayer->getInventory()) {
+            for (const auto& weaponId : myPlayer->getInventory()) {
                 cout << "\n-------------------------------------------\n";
+                Weapon *weapon = getWeaponById(weaponId);
                 cout << i++ << ". " << weapon->getName();
                 if (*weapon == *myPlayer->getCurrentWeapon()) {
                     cout << ". This weapon is equipped now!";
@@ -604,7 +614,8 @@ void GameManager::inventorySystem() {
             }
             else {
 
-                for (Weapon*& weapon : myPlayer->getInventory()) {
+                for (const auto& weaponId : myPlayer->getInventory()) {
+                    Weapon *weapon = getWeaponById(weaponId);
                     if (toLowerString(choice) == toLowerString(weapon->getName()) or choice == std::to_string(i)) {
                         isFound = true;
                         if (*weapon == *myPlayer->getCurrentWeapon()) {
@@ -633,6 +644,7 @@ void GameManager::inventorySystem() {
 
     cout << "-------------------------------------------\n";
 }
+
 void GameManager::openShop() {
     cout << "\n\n\n==================================================\n";
     cout << "                     WEAPON SHOP";
@@ -695,7 +707,7 @@ void GameManager::openShop() {
                                 myPlayer->spendMoney(weapon.getPrice());
                                 myPlayer->setCurrentWeapon(&weapon);
                                 cout << "Successfully bought " << weapon.getName() << " for " << weapon.getPrice() << "$\nThis weapon is now equipped. (if you want to change equipped weapon, go to inventory from menu)\n";
-                                myPlayer->addWeaponToInventory(&weapon);
+                                myPlayer->addWeaponToInventory(weapon.getId());
                                 break;
                             }
                             else if (toLowerString(choice) == "n") {
@@ -814,4 +826,13 @@ void GameManager::chooseDifficulty() {
         }
     }
     cout << "You have succesfully chosen " << currentConfig.difficultyName << " difficulty!\n";
+}
+
+Weapon* GameManager::getWeaponById(int id) {
+    for (auto& weapon : weapons) {
+        if (weapon.getId() == id) {
+            return &weapon;
+        }
+    }
+    return nullptr;
 }
