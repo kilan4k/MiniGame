@@ -11,8 +11,11 @@
 #include <limits>
 #include <utility>
 #include <memory>
+#include <fstream>
 #include <array>
+#include <nlohmann/json.hpp>
 
+using json = nlohmann::json;
 using std::cout, std::cin, std::string, std::endl, std::vector, std::array;
 
 GameManager::GameManager() {}
@@ -28,20 +31,75 @@ void GameManager::declareData() {
    //Declaring different objects
    //Enemy types
 
+    std::ifstream enemyJsonFile("Enemies.json");
+    if (!enemyJsonFile.is_open()) {
+        std::cerr << "Error: could not open Enemies.json\n";
+        return;
+    }
+    else {
+        json enemiesData;
+        try {
+            enemiesData = json::parse(enemyJsonFile);
+        }
+        catch (const json::parse_error& e) {
+            std::cerr << "JSON parsing error: " << e.what() << "\n";
+            return;
+        }
+        if (enemiesData.is_object() && enemiesData.contains("enemies") && enemiesData["enemies"].is_array())
+        {
+            for (const auto& enemyData : enemiesData["enemies"]) {
+                std::string difficultyText = enemyData["difficulty"].get<std::string>();
+                DifficultyLevel difficulty;
+                if (difficultyText == "easy")
+                    difficulty = DifficultyLevel::EASY;
+                else if (difficultyText == "medium")
+                    difficulty = DifficultyLevel::MEDIUM;
+                else if (difficultyText == "hard")
+                    difficulty = DifficultyLevel::HARD;
+                else {
+                    std::cerr << "Error: Unknown difficulty level in Enemies.json\n";
+                    continue;
+                }
+                enemies.emplace_back(
+                    enemyData["id"].get<int>(),
+                    enemyData["name"].get<std::string>(),
+                    enemyData["defaultHp"].get<int>(),
+                    enemyData["minDamage"].get<int>(),
+                    enemyData["maxDamage"].get<int>(),
+                    enemyData["critChance"].get<int>(),
+                    enemyData["armor"].get<int>(),
+                    enemyData["money"].get<int>(),
+                    enemyData["xpReward"].get<int>(),
+                    difficulty
+
+                );
+            }
+            enemyJsonFile.close();
+        }
+
+
+    }
+
+
+
+
+
+    /*
     Enemy rat = Enemy(EnemyIndex::Rat,"Rat", 25*currentConfig.enemyHpMultiplier, 5, 10, 10, 0, 10, 10, DifficultyLevel::EASY); // 0
     Enemy spider = Enemy(EnemyIndex::Spider, "Spider", 50 * currentConfig.enemyHpMultiplier, 15, 25, 50, 0, 20, 20, DifficultyLevel::EASY);// 1
     Enemy rogue = Enemy(EnemyIndex::Rogue, "Rogue", 75 * currentConfig.enemyHpMultiplier, 25, 35, 15, 0, 20, 20, DifficultyLevel::EASY);// 2
     Enemy skeleton = Enemy(EnemyIndex::Skeleton, "Skeleton", 75 * currentConfig.enemyHpMultiplier, 20, 30, 60, 0, 30, 30, DifficultyLevel::EASY);// 3
     Enemy zombie = Enemy(EnemyIndex::Zombie, "Zombie", 100 * currentConfig.enemyHpMultiplier, 20, 30, 15, 1, 30, 30, DifficultyLevel::EASY);// 4
     Enemy goblin = Enemy(EnemyIndex::Goblin, "Goblin", 75 * currentConfig.enemyHpMultiplier, 30, 40, 10, 0, 50, 30, DifficultyLevel::EASY);// 5
-    Enemy barbarian = Enemy(EnemyIndex::Barbarian, "Barbarian", 100 * currentConfig.enemyHpMultiplier, 20, 40, 5, 1, 60, 50, DifficultyLevel::NORMAL);// 6
-    Enemy bear = Enemy(EnemyIndex::Bear, "Bear", 75 * currentConfig.enemyHpMultiplier, 40, 70, 25, 2, 105, 75, DifficultyLevel::NORMAL);// 7
-    Enemy juggernaut = Enemy(EnemyIndex::Juggernaut, "Juggernaut", 250 * currentConfig.enemyHpMultiplier, 15, 20, 10, 3, 100, 100, DifficultyLevel::NORMAL);// 8
+    Enemy barbarian = Enemy(EnemyIndex::Barbarian, "Barbarian", 100 * currentConfig.enemyHpMultiplier, 20, 40, 5, 1, 60, 50, DifficultyLevel::MEDIUM);// 6
+    Enemy bear = Enemy(EnemyIndex::Bear, "Bear", 75 * currentConfig.enemyHpMultiplier, 40, 70, 25, 2, 105, 75, DifficultyLevel::MEDIUM);// 7
+    Enemy juggernaut = Enemy(EnemyIndex::Juggernaut, "Juggernaut", 250 * currentConfig.enemyHpMultiplier, 15, 20, 10, 3, 100, 100, DifficultyLevel::MEDIUM);// 8
     Enemy knight = Enemy(EnemyIndex::Knight, "Knight", 150 * currentConfig.enemyHpMultiplier, 40, 65, 25, 2, 150, 100, DifficultyLevel::HARD);// 9
     Enemy dragon = Enemy(EnemyIndex::Dragon, "Dragon", 300 * currentConfig.enemyHpMultiplier, 30, 60, 35, 1, 200, 120, DifficultyLevel::HARD);// 10
     Enemy demon = Enemy(EnemyIndex::Demon, "Demon", 400 * currentConfig.enemyHpMultiplier, 60, 100, 40, 1, 240, 200, DifficultyLevel::HARD);// 11
+    */
 
-    enemies = { rat, spider, rogue, skeleton, zombie, goblin, barbarian, bear, juggernaut, knight, dragon, demon };
+    //enemies = { rat, spider, rogue, skeleton, zombie, goblin, barbarian, bear, juggernaut, knight, dragon, demon };
 
     //Weapon types
     Weapon fists = Weapon(WeaponIndex::Fists,"Fists", 10, 20, 5, 0, 0, false); //0
@@ -79,7 +137,7 @@ void GameManager::declareData() {
             //cout << "EASY\n" << enemy.getName() << "\n";
 
         }
-        else if (enemy.getDifficulty() == DifficultyLevel::NORMAL) {
+        else if (enemy.getDifficulty() == DifficultyLevel::MEDIUM) {
             currentConfig.medNum++;
             currentConfig.hardNum++;
             //cout << "NORMAL\n";
@@ -382,7 +440,7 @@ void GameManager::printEnemyCatalogue()const { // Printing every enemy in game j
                 difficultyS = "Easy";
                 engageChance = static_cast<float>(currentConfig.easyEnemyChance) / static_cast<float>(currentConfig.easyNum);
                 break;
-            case DifficultyLevel::NORMAL:
+            case DifficultyLevel::MEDIUM:
                 difficultyS = "Normal";
                 engageChance = static_cast<float>(currentConfig.medEnemyChance) / static_cast<float>(currentConfig.medNum);
                 break;
@@ -693,7 +751,7 @@ void GameManager::chooseDifficulty() {
             break;
         case '2':
         case 'N':
-            setDifficulty(DifficultyLevel::NORMAL);
+            setDifficulty(DifficultyLevel::MEDIUM);
             currentConfig = NORMAL_CONFIG;
             isChosen = true;
             break;

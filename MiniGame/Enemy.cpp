@@ -8,6 +8,7 @@
 using std::cout, std::cin, std::string, std::endl;
 
 Enemy::Enemy() {
+	id = 0;
 	name = "nullEnemy";
 	hp = 1;
 	maxHp= 1;
@@ -17,11 +18,11 @@ Enemy::Enemy() {
 	armor = 0;
 	money = 1;
 }
-Enemy::Enemy(EnemyIndex enemyId, string name, float maxHp, int minDamage, int maxDamage, short critChance, short armor, int money, int xpReward, DifficultyLevel difficulty)
-	: enemyId(enemyId), name(name), hp(maxHp),maxHp(maxHp), minDamage(minDamage),maxDamage(maxDamage),critChance(critChance),armor(armor),money(money), xpReward(xpReward), difficulty(difficulty)
+Enemy::Enemy(int id, string name, float maxHp, int minDamage, int maxDamage, short critChance, short armor, int money, int xpReward, DifficultyLevel difficulty)
+	: id(id), name(name), hp(maxHp),maxHp(maxHp), minDamage(minDamage),maxDamage(maxDamage),critChance(critChance),armor(armor),money(money), xpReward(xpReward), difficulty(difficulty)
 {}
-const EnemyIndex Enemy::getEnemyId()const {
-	return enemyId;
+const int Enemy::getId()const {
+	return id;
 }
 
 std::pair<int, int> Enemy::CalculateDamage() const{

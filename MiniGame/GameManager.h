@@ -7,11 +7,10 @@
 #include <vector>
 #include <memory>
 #include <array>
-using std::vector,std::string,std::array;
 
 enum class DifficultyLevel {
     EASY,
-    NORMAL,
+    MEDIUM,
     HARD
 };
 
@@ -55,13 +54,12 @@ inline constexpr DifficultyConfig HARD_CONFIG = {
 class GameManager
 {
 private:
-
-    array<Enemy, 12> enemies;
-    array<Weapon, 12> weapons;
-    array<Player, 6> players;
+    std::vector<Enemy> enemies;
+    std::vector<Weapon> weapons;
+    std::vector<Player> players;
 	std::unique_ptr<Player> myPlayer = nullptr;
 
-    DifficultyLevel currentDifficulty = DifficultyLevel::NORMAL;
+    DifficultyLevel currentDifficulty = DifficultyLevel::MEDIUM;
     DifficultyConfig currentConfig;
 
     void declareData();
