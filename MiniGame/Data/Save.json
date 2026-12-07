@@ -1,17 +1,17 @@
 {
     "difficulty": "easy",
     "inventory": [
-        7
+        1
     ],
     "player": {
         "armor": 0,
-        "currentWeaponId": 7,
-        "hp": 81.0,
-        "kills": 1,
-        "level": 2,
-        "maxHp": 112.0,
-        "money": 121,
-        "name": "Kilan",
-        "playerXp": 9
+        "currentWeaponId": 1,
+        "hp": 101.0,
+        "kills": 0,
+        "level": 1,
+        "maxHp": 101.0,
+        "money": 100,
+        "name": "kilan",
+        "playerXp": 0
     }
 }

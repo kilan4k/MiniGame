@@ -30,6 +30,8 @@ public:
 	std::string getName()const;
 	float getHp()const;
 	float getMaxHp()const;
+	void setHp(int num);
+	void setMaxHp(int num);
 	int getMinDamage()const;
 	int getMaxDamage()const;
 	short getCritChance()const;

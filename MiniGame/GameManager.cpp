@@ -66,7 +66,7 @@ bool GameManager::declareData() {
                 enemies.emplace_back(
                     enemyData["id"].get<int>(),
                     enemyData["name"].get<std::string>(),
-                    enemyData["defaultHp"].get<int>()*currentConfig.enemyHpMultiplier,
+                    enemyData["defaultHp"].get<int>(),
                     enemyData["minDamage"].get<int>(),
                     enemyData["maxDamage"].get<int>(),
                     enemyData["critChance"].get<int>(),
@@ -80,7 +80,7 @@ bool GameManager::declareData() {
         }
         else {
             std::cerr << "JSON enemy error: " << "\n";
-            return 1;
+            return false;
         }
 
 
@@ -118,7 +118,7 @@ bool GameManager::declareData() {
         }
         else {
             std::cerr << "JSON enemy error: " << "\n";
-            return 1;
+            return false;
         }
         weaponJsonFile.close();
     }
@@ -382,6 +382,8 @@ void GameManager::battleSystem() {
     }
     cout << "-------------------------------------------\n";
     std::unique_ptr<Enemy> enemy = getRandomEnemy();
+    enemy->setMaxHp(enemy->getMaxHp()*currentConfig.enemyHpMultiplier);
+    enemy->setHp(enemy->getMaxHp());
     cout << "\nYour enemy is " << enemy->getName() << "\n";
     while (!isLeaving) {
         choice = ' ';
@@ -860,8 +862,19 @@ bool GameManager::loadData(SaveManager save) {
         return false;
     }
     else {
-        for (const int id : loadedData.inventory) { // importing inventory
+        myPlayer = std::make_unique<Player>();
+
+        if (getWeaponById(loadedData.currentWeaponId) == nullptr) {
+            return false;
+        }
+        bool currentWeaponIsInInventory=false;
+        for (const int id : loadedData.inventory) { // importing inventory and checking if current weapon is in inventory
             myPlayer.get()->addWeaponToInventory(id);
+            if (id == loadedData.currentWeaponId)
+                currentWeaponIsInInventory = true;
+        }
+        if (!currentWeaponIsInInventory) {
+            return false;
         }
         if (loadedData.difficultyName == "easy")
             currentConfig = EASY_CONFIG;
@@ -872,7 +885,6 @@ bool GameManager::loadData(SaveManager save) {
         else {
             return false;
         }
-        myPlayer = std::make_unique<Player>();
         myPlayer.get()->setCurrentWeapon(getWeaponById(loadedData.currentWeaponId)); // importing current weapon
         myPlayer.get()->setArmor(loadedData.armor);
         myPlayer.get()->setLevel(loadedData.level);

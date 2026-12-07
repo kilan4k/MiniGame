@@ -4,6 +4,7 @@
 #include "functions.h"
 #include <cmath>
 #include <cstdlib>
+#include <set>
 #include <string>
 #include <iostream>
 
@@ -174,10 +175,10 @@ void Player::HealPlayer(float healCostMultiplier) {
 }
 
 
-std::vector<int>& Player::getInventory() {
+std::set<int>& Player::getInventory() {
 	return inventory;
 }
-const std::vector<int>& Player::getInventory() const {
+const std::set<int>& Player::getInventory() const {
 	return inventory;
 }
 
@@ -195,7 +196,7 @@ int Player::getArmorPrice(short armorClass) const{
 }
 
 void Player::addWeaponToInventory(int id) {
-	inventory.push_back(id);
+	inventory.emplace(id);
 }
 std::string Player::getName()const { return name; }
 void Player::setName(string sName) { name = sName; }

@@ -1,4 +1,5 @@
 #pragma once
+#include <set>
 #include <vector>
 #include <compare>
 #include <utility>
@@ -9,16 +10,16 @@ class Weapon;
 class Player
 {
 private:
-	Weapon* currentWeapon;
-	std::vector<int> inventory;
-	short armor;
+	Weapon* currentWeapon=nullptr;
+	std::set<int> inventory = {};
+	short armor=0;
 	int level=0;
 	float maxHp = 100;
-	float hp;
+	float hp=maxHp;
 	int playerXp = 0;
 	int money = 0;
 	int kills = 0;
-	std::string name;
+	std::string name="";
 	static constexpr float BASE_HEAL_COST = 0.25f;
 	static constexpr float HEAL_COST_PER_LVL = 0.02f;
 	
@@ -49,8 +50,8 @@ public:
 	bool isAlive()const;
 
 
-	const std::vector<int>& getInventory() const;
-	std::vector<int>& getInventory();
+	const std::set<int>& getInventory() const;
+	std::set<int>& getInventory();
 
 	void addWeaponToInventory(int id);
 	std::string getName()const;

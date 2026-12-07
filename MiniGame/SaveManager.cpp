@@ -27,6 +27,10 @@ const bool SaveManager::Save(const Player& player,
 	saveJson["difficulty"] = toLowerString(difficultyConf.difficultyName);
 
 	//Player attributes saving
+	if (player.getCurrentWeapon() == nullptr) {
+		std::cerr << "Error: no current weapon chosen\n";
+		return false;
+	}
 	saveJson["player"]["currentWeaponId"] = player.getCurrentWeapon()->getId();
 	saveJson["player"]["armor"] = player.getArmor();
 	saveJson["player"]["level"] = player.getLevel();
@@ -41,7 +45,7 @@ const bool SaveManager::Save(const Player& player,
 		writeJsonFile << saveJson.dump(4);
 	}
 	else {
-		std::cerr << "Error: could not open Enemies.json\n";
+		std::cerr << "Error: could not open Save.json\n";
 		return false;
 	}
 
@@ -76,6 +80,7 @@ LoadingStats SaveManager::Load() {
 				loadJson["player"].contains("money") &&
 				loadJson["player"].contains("name") &&
 				loadJson["player"].contains("playerXp") &&
+				loadJson["player"].contains("kills") &&
 				loadJson.contains("difficulty"))
 			{
 
@@ -132,7 +137,7 @@ LoadingStats SaveManager::Load() {
 		}
 	}
 	else {
-		std::cerr << "Error: could not open Enemies.json\n";
+		std::cerr << "Error: could not open Save.json\n";
 		return { .isLoadingOk = false };
 	}
 
