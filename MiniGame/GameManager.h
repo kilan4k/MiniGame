@@ -107,6 +107,6 @@ public:
     void chooseDifficulty();
     bool loadData(SaveManager save);
     Weapon* getWeaponById(int id);
-
+    void updateEnemyCounts();
 };
 
