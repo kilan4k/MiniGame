@@ -1,22 +1,25 @@
 #pragma once
+#include <set>
 #include <vector>
 #include <compare>
 #include <utility>
 #include <string>
 class Weapon;
+	
+
 class Player
 {
 private:
-	Weapon* currentWeapon;
-	std::vector<int> inventory;
-	short armor;
-	int level;
+	Weapon* currentWeapon=nullptr;
+	std::set<int> inventory = {};
+	short armor=0;
+	int level=0;
 	float maxHp = 100;
-	float hp;
+	float hp=maxHp;
 	int playerXp = 0;
 	int money = 0;
 	int kills = 0;
-	std::string name;
+	std::string name="";
 	static constexpr float BASE_HEAL_COST = 0.25f;
 	static constexpr float HEAL_COST_PER_LVL = 0.02f;
 	
@@ -47,23 +50,27 @@ public:
 	bool isAlive()const;
 
 
-	const std::vector<int>& getInventory() const;
-	std::vector<int>& getInventory();
+	const std::set<int>& getInventory() const;
+	std::set<int>& getInventory();
 
 	void addWeaponToInventory(int id);
 	std::string getName()const;
 	void setName(std::string sName);
 	float getMaxHp()const;
+	void setHp(float num);
+	void setMaxHp(float num);
 	float getHp()const;
 	Weapon* getCurrentWeapon()const;
 	void setCurrentWeapon(Weapon* weapon);
 	short getArmor()const;
 	void setArmor(short num);
 	int getLevel()const;
+	void setLevel(int num);
 	int getPlayerXp()const;
 	int getXpToNextLvl()const;
 	int getMoney()const;
 	void addMoney(int num);
+	void setMoney(int num);
 	void spendMoney(int num);
 	int getKills()const;
 	void addKills(int num);

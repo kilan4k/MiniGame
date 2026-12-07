@@ -8,7 +8,6 @@
 using std::cout, std::cin, std::string, std::endl;
 
 Enemy::Enemy() {
-	id = 0;
 	name = "nullEnemy";
 	hp = 1;
 	maxHp= 1;
@@ -66,6 +65,8 @@ bool Enemy::isAlive() const{
 std::string Enemy::getName()const { return name; }
 float Enemy::getHp()const { return hp; }
 float Enemy::getMaxHp()const { return maxHp; }
+void Enemy::setHp(int num) { hp = num; }
+void Enemy::setMaxHp(int num) { maxHp = num; }
 int Enemy::getMinDamage()const { return minDamage; }
 int Enemy::getMaxDamage()const { return maxDamage; }
 short Enemy::getCritChance()const { return critChance; }
