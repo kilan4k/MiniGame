@@ -3,8 +3,6 @@
 #include <utility>
 enum class DifficultyLevel;
 
-
-
 class Enemy
 {
 private:

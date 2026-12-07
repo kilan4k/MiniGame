@@ -8,7 +8,6 @@
 using std::cout, std::cin, std::string, std::endl;
 
 Enemy::Enemy() {
-	id = 0;
 	name = "nullEnemy";
 	hp = 1;
 	maxHp= 1;

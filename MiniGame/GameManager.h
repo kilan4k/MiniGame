@@ -23,6 +23,7 @@ struct DifficultyConfig {
     int medNum = 0;
     int hardNum = 0;
     std::string difficultyName = "";
+    DifficultyLevel currentDifficulty = DifficultyLevel::MEDIUM;
 };
 inline constexpr DifficultyConfig EASY_CONFIG = {
     .healCostMultiplier = 0.8f,
@@ -30,15 +31,17 @@ inline constexpr DifficultyConfig EASY_CONFIG = {
     .easyEnemyChance = 87,
     .medEnemyChance = 12,
     .hardEnemyChance = 1,
-    .difficultyName = "Easy"
+    .difficultyName = "Easy",
+    .currentDifficulty = DifficultyLevel::EASY
 };
-inline constexpr DifficultyConfig NORMAL_CONFIG = {
+inline constexpr DifficultyConfig MEDIUM_CONFIG = {
     .healCostMultiplier = 1.0f,
     .enemyHpMultiplier = 1.0f,
     .easyEnemyChance = 75,
     .medEnemyChance = 18,
     .hardEnemyChance = 7,
-    .difficultyName = "Normal"
+    .difficultyName = "Medium",
+    .currentDifficulty = DifficultyLevel::MEDIUM
 };
 inline constexpr DifficultyConfig HARD_CONFIG = {
     .healCostMultiplier = 1.2f,
@@ -46,7 +49,8 @@ inline constexpr DifficultyConfig HARD_CONFIG = {
     .easyEnemyChance = 50,
     .medEnemyChance = 35,
     .hardEnemyChance = 15,
-    .difficultyName = "Hard"
+    .difficultyName = "Hard",
+    .currentDifficulty = DifficultyLevel::HARD
 };
 
 
@@ -58,8 +62,8 @@ private:
     std::vector<Player> players;
 	std::unique_ptr<Player> myPlayer = nullptr;
 
-    DifficultyLevel currentDifficulty = DifficultyLevel::MEDIUM;
-    DifficultyConfig currentConfig;
+    
+    DifficultyConfig currentConfig = MEDIUM_CONFIG;
 
     bool declareData();
 public:

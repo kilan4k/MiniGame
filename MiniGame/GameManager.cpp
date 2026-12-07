@@ -21,10 +21,10 @@ GameManager::GameManager() {}
 GameManager::~GameManager() {}
 
 DifficultyLevel GameManager::getDifficulty()const {
-    return currentDifficulty;
+    return currentConfig.currentDifficulty;
 }
 void GameManager::setDifficulty(DifficultyLevel difficulty) {
-    currentDifficulty = difficulty;
+    currentConfig.currentDifficulty = difficulty;
 }
 bool GameManager::declareData() {
    //Declaring data here
@@ -65,7 +65,7 @@ bool GameManager::declareData() {
                 enemies.emplace_back(
                     enemyData["id"].get<int>(),
                     enemyData["name"].get<std::string>(),
-                    enemyData["defaultHp"].get<int>(),
+                    enemyData["defaultHp"].get<int>()*currentConfig.enemyHpMultiplier,
                     enemyData["minDamage"].get<int>(),
                     enemyData["maxDamage"].get<int>(),
                     enemyData["critChance"].get<int>(),
@@ -811,7 +811,7 @@ void GameManager::chooseDifficulty() {
         case '2':
         case 'N':
             setDifficulty(DifficultyLevel::MEDIUM);
-            currentConfig = NORMAL_CONFIG;
+            currentConfig = MEDIUM_CONFIG;
             isChosen = true;
             break;
         case '3':
