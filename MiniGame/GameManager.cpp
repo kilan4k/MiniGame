@@ -3,6 +3,7 @@
 #include "functions.h"
 #include "Player.h"
 #include "Weapon.h"
+#include "SaveManager.h"
 #include <vector>
 #include <cstdlib>
 #include <string>
@@ -207,6 +208,73 @@ bool GameManager::declareData() {
         cout << currentConfig.hardNum << "\n";
         */
 }
+void GameManager::playerCreation() {
+    // creating player's character
+    cout << "\n==================================================\n";
+    cout << "           WELCOME TO CHARACTER CREATOR";
+    cout << "\n==================================================\n";
+    bool hasChosen = false;
+    char choice;
+    string cName;
+    string nickname;
+    while (!hasChosen) { //we'll be asking everytime till user chooses a character
+
+        cout << "You can choose any of these characters: \n\n";
+        {
+            cout << "-------------------------------------------\n";
+            int i = 1;
+            for (const auto& character : players) { // showing every character
+                cout << i++ << ". " << character.getName() << "\n";
+            }
+            cout << "-------------------------------------------\n";
+        }
+
+        cout << "\nEnter '1' to choose a character\nEnter '2' to show stats for each character\n";
+        cin >> choice;
+        clearInput();
+        switch (choice) {
+        case '1':
+            cout << "\n--------------------------------------------------\n";
+            cout << "Which of available characters you would like to choose?";
+            cout << "\n--------------------------------------------------\n";
+            cout << "\nEnter its name or its number: ";
+            std::getline(cin >> std::ws, cName);
+            {
+                int i = 1;
+                for (const auto& character : players) {
+                    string indexStr = std::to_string(i++);
+                    if ((toLowerString(character.getName()) == toLowerString(cName)) || (indexStr == cName)) { // checking if user's input equals any name of a character
+                        hasChosen = true;
+                        cout << "\nExcellent choice!\n\n======You have successfully chosen a character called " << character.getName() << ".======\n\nNow enter your nickname: ";
+                        std::getline(cin >> std::ws, nickname);
+
+                        cout << "Welcome to this dangerous world, " << nickname << " and I wish you good luck on this journey!\n\n";
+                        myPlayer = std::make_unique<Player>(character.getLevel(), character.getMoney(), character.getCurrentWeapon(), character.getArmor(), nickname);
+                        myPlayer->getCurrentWeapon()->setIsBought(true);
+                        myPlayer->addWeaponToInventory(character.getCurrentWeapon()->getId());
+                        std::cout << "-------------------------------------------\n";
+                        break;
+                    }
+
+                }
+            }
+            if (!hasChosen) {
+                cout << "\nError! Try again.\n"; // Error in case user inputs some dumb stuff
+            }
+            break;
+        case '2':
+            for (const auto& character : players) {
+                printPlayerStats(character);// if user asks to show stats we show him stats for every character
+            }
+            break;
+        default:
+            cout << "\nError! Try again.\n";
+            break;
+        }
+
+    }
+    std::cout << "-------------------------------------------\n";
+}
 void GameManager::run() {
     chooseDifficulty();
     if (!declareData()) { // if there is any error when we declared data then we end the program
@@ -217,6 +285,7 @@ void GameManager::run() {
     cout << "Adding 100$\n";
     myPlayer->addMoney(100);
     bool LeavingGame = false;
+    LoadingStats loadedData;
     while (!LeavingGame) {
         if (myPlayer->getHp() <= 0) { LeavingGame = true; break; }
 
@@ -226,8 +295,9 @@ void GameManager::run() {
             cout << "\n==================================================\n";
         }//console output
         char choice;
+        SaveManager save;
         cout << "\n-------------------------------------------\n";
-        cout << "Type '1' to battle\nType '2' to open shop menu\nType 'S' to print player's stats\nType 'H' to open heal menu\nType 'I' to open inventory\nType 'A' to open armor shop\nType 'E' to show every enemy stat in game\nType 'Q' to quit the game";
+        cout << "Type '1' to battle\nType '2' to open shop menu\nType 'P' to print player's stats\nType 'H' to open heal menu\nType 'I' to open inventory\nType 'A' to open armor shop\nType 'E' to show every enemy stat in game\nType 'S' to save the game\nType 'L' to load the game progress\nType 'Q' to quit the game";
         cout << "\n-------------------------------------------\n";
         cin >> choice;
         clearInput();
@@ -237,7 +307,7 @@ void GameManager::run() {
             break;
         case '2': openShop();
             break;
-        case 'S': printPlayerStats();
+        case 'P': printPlayerStats();
             break;
         case 'H': myPlayer->HealPlayer(currentConfig.healCostMultiplier);
             break;
@@ -249,6 +319,43 @@ void GameManager::run() {
             break;
         case 'Q': LeavingGame = true;
             break;
+        case 'S': 
+            if (!save.Save(*myPlayer, currentConfig)) {
+                std::cerr << "Error: could not save progress\n";
+                continue;
+            }
+            break;
+        case 'L':
+            loadedData = save.Load();
+            if (!loadedData.isLoadingOk) {
+                std::cerr << "Error: could not load progress\n";
+                continue;
+            }
+            else {
+                for (const int id : loadedData.inventory) { // importing inventory
+                    myPlayer.get()->addWeaponToInventory(id);
+                }
+                if (loadedData.difficultyName == "easy")
+                    currentConfig = EASY_CONFIG;
+                else if (loadedData.difficultyName == "medium")
+                    currentConfig = MEDIUM_CONFIG;
+                else if (loadedData.difficultyName == "hard")
+                    currentConfig= HARD_CONFIG;
+                else {
+                    std::cerr << "Loading config Error\n";
+                    continue;
+                }
+                myPlayer.get()->setCurrentWeapon(getWeaponById(loadedData.currentWeaponId)); // importing current weapon
+                myPlayer.get()->setArmor(loadedData.armor);
+                myPlayer.get()->setLevel(loadedData.level);
+                myPlayer.get()->setMaxHp(loadedData.maxHp);
+                myPlayer.get()->setHp(loadedData.hp);
+                myPlayer.get()->AddXp(loadedData.playerXp);
+                myPlayer.get()->setMoney(loadedData.money);
+                myPlayer.get()->addKills(loadedData.kills);
+                myPlayer.get()->setName(loadedData.name);
+            }
+                break;
         default:
             cout << "Error! Try again!\n";
             break;
@@ -414,72 +521,7 @@ std::unique_ptr<Enemy> GameManager::getRandomEnemy()const {
         return std::make_unique<Enemy>( enemies[static_cast<int>(enemyNum)]);
     }
 }
-void GameManager::playerCreation() {// creating player's character
-    cout << "\n==================================================\n";
-    cout << "           WELCOME TO CHARACTER CREATOR";
-    cout << "\n==================================================\n";
-    bool hasChosen = false;
-    char choice;
-    string cName;
-    string nickname;
-    while (!hasChosen) { //we'll be asking everytime till user chooses a character
 
-        cout << "You can choose any of these characters: \n\n";
-        {
-            cout << "-------------------------------------------\n";
-            int i = 1;
-            for (const auto& character : players) { // showing every character
-                cout << i++ << ". " << character.getName() << "\n";
-            }
-            cout << "-------------------------------------------\n";
-        }
-
-        cout << "\nEnter '1' to choose a character\nEnter '2' to show stats for each character\n";
-        cin >> choice;
-        clearInput();
-        switch (choice) {
-        case '1':
-            cout << "\n--------------------------------------------------\n";
-            cout << "Which of available characters you would like to choose?";
-            cout << "\n--------------------------------------------------\n";
-            cout << "\nEnter its name or its number: ";
-            std::getline(cin >> std::ws, cName);
-            {
-                int i = 1;
-                for (const auto& character : players) {
-                    string indexStr = std::to_string(i++);
-                    if ((toLowerString(character.getName()) == toLowerString(cName)) || (indexStr == cName)) { // checking if user's input equals any name of a character
-                        hasChosen = true;
-                        cout << "\nExcellent choice!\n\n======You have successfully chosen a character called " << character.getName() << ".======\n\nNow enter your nickname: ";
-                        std::getline(cin >> std::ws, nickname);
-
-                        cout << "Welcome to this dangerous world, " << nickname << " and I wish you good luck on this journey!\n\n";
-                        myPlayer = std::make_unique<Player>(character.getLevel(), character.getMoney(), character.getCurrentWeapon(), character.getArmor(), nickname);
-                        myPlayer->getCurrentWeapon()->setIsBought(true);
-                        myPlayer->addWeaponToInventory(character.getCurrentWeapon()->getId());
-                        std::cout << "-------------------------------------------\n";
-                        break;
-                    }
-
-                }
-            }
-            if (!hasChosen) {
-                cout << "\nError! Try again.\n"; // Error in case user inputs some dumb stuff
-            }
-            break;
-        case '2':
-            for (const auto& character : players) {
-                printPlayerStats(character);// if user asks to show stats we show him stats for every character
-            }
-            break;
-        default:
-            cout << "\nError! Try again.\n";
-            break;
-        }
-
-    }
-    std::cout << "-------------------------------------------\n";
-}
 void GameManager::printEnemyCatalogue()const { // Printing every enemy in game just so that user knows what to deal with
     cout << "\n\n\n==================================================\n";
     cout << "                   ENEMIES MANUAL";

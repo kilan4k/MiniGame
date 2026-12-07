@@ -200,18 +200,33 @@ void Player::addWeaponToInventory(int id) {
 std::string Player::getName()const { return name; }
 void Player::setName(string sName) { name = sName; }
 float Player::getMaxHp()const { return maxHp; }
+void Player::setMaxHp(int num) {
+	maxHp = num;
+}
+void Player::setHp(int num) {
+	hp = num;
+}
 float Player::getHp()const { return hp; }
 Weapon* Player::getCurrentWeapon()const { return currentWeapon; }
 void Player::setCurrentWeapon(Weapon* weapon) {
 	currentWeapon = weapon;
 }
+void Player::setCurrentWeaponId(int weaponId) {
+	for (const int id : inventory) {
+		if (id == weaponId) {
+			
+		}
+	}
+}
 short Player::getArmor()const { return armor; }
 void Player::setArmor(short num){ armor = num; }
 int Player::getLevel()const { return level; }
+void Player::setLevel(int num) {level = num;}
 int Player::getPlayerXp()const { return playerXp; }
 int Player::getXpToNextLvl()const { return xpToNextLvl; }
 int Player::getMoney()const { return money; }
 void Player::addMoney(int num) { if (num > 0)money += num; }
+void Player::setMoney(int num) { money = num; }
 void Player::spendMoney(int num) { if (num > 0) money -= num; }
 int Player::getKills()const { return kills; }
 void Player::addKills(int num){ kills+=num; }

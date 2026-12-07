@@ -12,7 +12,7 @@ private:
 	short critChance;
 	int price;
 	int lvlReq;
-	bool isBought;
+	bool isBought = false;
 public:
 	Weapon() = default;
 	bool operator==(const Weapon& other)const {

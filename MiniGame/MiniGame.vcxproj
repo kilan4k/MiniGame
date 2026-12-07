@@ -160,6 +160,7 @@
     <None Include="Data\Enemies.json" />
     <None Include="packages.config" />
     <None Include="Data\Weapons.json" />
+    <None Include="Data\Save.json" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

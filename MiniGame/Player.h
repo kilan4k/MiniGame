@@ -4,6 +4,8 @@
 #include <utility>
 #include <string>
 class Weapon;
+	
+
 class Player
 {
 private:
@@ -54,16 +56,21 @@ public:
 	std::string getName()const;
 	void setName(std::string sName);
 	float getMaxHp()const;
+	void setHp(int num);
+	void setMaxHp(int num);
 	float getHp()const;
 	Weapon* getCurrentWeapon()const;
 	void setCurrentWeapon(Weapon* weapon);
+	void setCurrentWeaponId(int weaponId);
 	short getArmor()const;
 	void setArmor(short num);
 	int getLevel()const;
+	void setLevel(int num);
 	int getPlayerXp()const;
 	int getXpToNextLvl()const;
 	int getMoney()const;
 	void addMoney(int num);
+	void setMoney(int num);
 	void spendMoney(int num);
 	int getKills()const;
 	void addKills(int num);

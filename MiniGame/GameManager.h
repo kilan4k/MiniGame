@@ -13,6 +13,21 @@ enum class DifficultyLevel {
     HARD
 };
 
+struct LoadingStats {
+    std::vector<int> inventory;
+    int currentWeaponId;
+    int armor;
+    int level;
+    float maxHp;
+    float hp;
+    int playerXp;
+    int money;
+    int kills;
+    std::string name;
+    std::string difficultyName;
+    bool isLoadingOk;
+};
+
 struct DifficultyConfig {
     float healCostMultiplier = 1.0f;
     float enemyHpMultiplier = 1.0f;
