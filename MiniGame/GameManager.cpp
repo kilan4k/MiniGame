@@ -173,34 +173,6 @@ bool GameManager::declareData() {
 
     players = { empty, bandit, punchman, archer, lumberjack, robber };
 
-
-
-
-
-
-    currentConfig.easyNum = 0;
-    currentConfig.medNum = 0;
-    currentConfig.hardNum = 0;
-    for (const auto& enemy : enemies) { // finding out number of every diffuclty type for each enemy
-        if (enemy.getDifficulty() == DifficultyLevel::EASY) {
-            currentConfig.easyNum++;
-            currentConfig.medNum++;
-            currentConfig.hardNum++;
-            //cout << "EASY\n" << enemy.getName() << "\n";
-
-        }
-        else if (enemy.getDifficulty() == DifficultyLevel::MEDIUM) {
-            currentConfig.medNum++;
-            currentConfig.hardNum++;
-            //cout << "NORMAL\n";
-        }
-        else if (enemy.getDifficulty() == DifficultyLevel::HARD) {
-            currentConfig.hardNum++;
-            //cout << "HARD\n";
-        }
-    }
-
-
     return true;
     /*
         cout << currentConfig.easyNum << "\n";
@@ -894,6 +866,33 @@ bool GameManager::loadData(SaveManager save) {
         myPlayer.get()->setMoney(loadedData.money);
         myPlayer.get()->addKills(loadedData.kills);
         myPlayer.get()->setName(loadedData.name);
+        updateEnemyCounts();
         return true;
     }
+}
+
+
+void GameManager::updateEnemyCounts() {
+    currentConfig.easyNum = 0;
+    currentConfig.medNum = 0;
+    currentConfig.hardNum = 0;
+    for (const auto& enemy : enemies) { // finding out number of every diffuclty type for each enemy
+        if (enemy.getDifficulty() == DifficultyLevel::EASY) {
+            currentConfig.easyNum++;
+            currentConfig.medNum++;
+            currentConfig.hardNum++;
+            //cout << "EASY\n" << enemy.getName() << "\n";
+
+        }
+        else if (enemy.getDifficulty() == DifficultyLevel::MEDIUM) {
+            currentConfig.medNum++;
+            currentConfig.hardNum++;
+            //cout << "NORMAL\n";
+        }
+        else if (enemy.getDifficulty() == DifficultyLevel::HARD) {
+            currentConfig.hardNum++;
+            //cout << "HARD\n";
+        }
+    }
+
 }
