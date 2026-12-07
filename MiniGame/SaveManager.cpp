@@ -54,78 +54,81 @@ LoadingStats SaveManager::Load() {
 	json loadJson;
 	if (readJsonFile.is_open()) {
 		try {
-		loadJson = json::parse(readJsonFile);
+			loadJson = json::parse(readJsonFile);
 		}
 		catch (const json::parse_error& e) {
 			std::cerr << "JSON enemy parsing error: " << e.what() << "\n";
-			return {.isLoadingOk=false};
+			return { .isLoadingOk = false };
 		}
-		if (loadJson.contains("difficulty") && 
-			loadJson.contains("inventory") && 
-			loadJson["inventory"].is_array() && 
-			loadJson.contains("player")) {
-
-			std::vector<int> inventory;
-			int currentWeaponId;
-			int armor;
-			int level;
-			float maxHp;
-			float hp;
-			int playerXp;
-			int money;
-			int kills;
-			std::string name;
-			std::string difficulty;
-			bool isLoadingOk = true;
+		if (loadJson.contains("difficulty") &&
+			loadJson.contains("inventory") &&
+			loadJson["inventory"].is_array() &&
+			loadJson.contains("player") &&
+			loadJson["player"].is_object()
+			) {
 
 
-			//inventory loading
-			for (const int weaponId : loadJson["inventory"]) {
-				inventory.emplace_back(weaponId);
+			if (loadJson["player"].contains("armor") &&
+				loadJson["player"].contains("currentWeaponId") &&
+				loadJson["player"].contains("hp") &&
+				loadJson["player"].contains("level") &&
+				loadJson["player"].contains("maxHp") &&
+				loadJson["player"].contains("money") &&
+				loadJson["player"].contains("name") &&
+				loadJson["player"].contains("playerXp") &&
+				loadJson.contains("difficulty"))
+			{
+
+
+				std::vector<int> inventory;
+				int currentWeaponId;
+				int armor;
+				int level;
+				float maxHp;
+				float hp;
+				int playerXp;
+				int money;
+				int kills;
+				std::string name;
+				std::string difficulty;
+				bool isLoadingOk = true;
+
+				for (const int weaponId : loadJson["inventory"]) {
+					inventory.emplace_back(weaponId);
+				}
+
+				//player loading
+				armor = loadJson["player"]["armor"].get<int>();
+				currentWeaponId = loadJson["player"]["currentWeaponId"].get<int>();
+				hp = loadJson["player"]["hp"].get <float>();
+				kills = loadJson["player"]["kills"].get<int>();
+				level = loadJson["player"]["level"].get<int>();
+				maxHp = loadJson["player"]["maxHp"].get<float>();
+				money = loadJson["player"]["money"].get<int>();
+				name = loadJson["player"]["name"].get<std::string>();
+				difficulty = loadJson["difficulty"].get<std::string>();
+				playerXp = loadJson["player"]["playerXp"].get<int>();
+
+
+				return {
+					.inventory = inventory,
+					.currentWeaponId = currentWeaponId,
+					.armor = armor,
+					.level = level,
+					.maxHp = maxHp,
+					.hp = hp,
+					.playerXp = playerXp,
+					.money = money,
+					.kills = kills,
+					.name = name,
+					.difficultyName = difficulty,
+					.isLoadingOk = true
+				};
 			}
-			//difficulty config loading
-			/*
-			if (loadJson["difficulty"] == "easy")
-				difficulty = EASY_CONFIG;
-			else if (loadJson["difficulty"] == "medium")
-				difficulty = MEDIUM_CONFIG;
-			else if (loadJson["difficulty"] == "hard")
-				difficulty = HARD_CONFIG;
 			else {
-				std::cerr << "Loading config Error\n";
+				std::cerr << "Reading Save.json Error\n";
 				return { .isLoadingOk = false };
 			}
-			*/
-
-			
-
-			//player loading
-			armor = loadJson["player"]["armor"].get<int>();
-			currentWeaponId = loadJson["player"]["currentWeaponId"].get<int>();
-			hp = loadJson["player"]["hp"].get <float> ();
-			kills = loadJson["player"]["kills"].get<int>();
-			level = loadJson["player"]["level"].get<int>();
-			maxHp=loadJson["player"]["maxHp"].get<float>();
-			money=loadJson["player"]["money"].get<int>();
-			name=loadJson["player"]["name"].get<std::string>();
-			difficulty = loadJson["difficulty"].get<std::string>();
-			playerXp=loadJson["player"]["playerXp"].get<int>();
-
-
-			return {
-				.inventory = inventory,
-				.currentWeaponId = currentWeaponId,
-				.armor = armor,
-				.level = level,
-				.maxHp = maxHp,
-				.hp = hp,
-				.playerXp = playerXp,
-				.money = money,
-				.kills = kills,
-				.name = name,
-				.difficultyName = difficulty,
-				.isLoadingOk = true 
-			};
 		}
 	}
 	else {
@@ -134,5 +137,5 @@ LoadingStats SaveManager::Load() {
 	}
 
 
-	return {.isLoadingOk = true};
+	return {.isLoadingOk = false};
 }

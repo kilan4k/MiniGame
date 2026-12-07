@@ -12,7 +12,7 @@ private:
 	Weapon* currentWeapon;
 	std::vector<int> inventory;
 	short armor;
-	int level;
+	int level=0;
 	float maxHp = 100;
 	float hp;
 	int playerXp = 0;
@@ -56,12 +56,11 @@ public:
 	std::string getName()const;
 	void setName(std::string sName);
 	float getMaxHp()const;
-	void setHp(int num);
-	void setMaxHp(int num);
+	void setHp(float num);
+	void setMaxHp(float num);
 	float getHp()const;
 	Weapon* getCurrentWeapon()const;
 	void setCurrentWeapon(Weapon* weapon);
-	void setCurrentWeaponId(int weaponId);
 	short getArmor()const;
 	void setArmor(short num);
 	int getLevel()const;

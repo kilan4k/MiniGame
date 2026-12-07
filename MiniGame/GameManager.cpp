@@ -285,7 +285,6 @@ void GameManager::run() {
     cout << "Adding 100$\n";
     myPlayer->addMoney(100);
     bool LeavingGame = false;
-    LoadingStats loadedData;
     while (!LeavingGame) {
         if (myPlayer->getHp() <= 0) { LeavingGame = true; break; }
 
@@ -326,36 +325,12 @@ void GameManager::run() {
             }
             break;
         case 'L':
-            loadedData = save.Load();
-            if (!loadedData.isLoadingOk) {
+            if (!loadData(save)) {
                 std::cerr << "Error: could not load progress\n";
                 continue;
             }
-            else {
-                for (const int id : loadedData.inventory) { // importing inventory
-                    myPlayer.get()->addWeaponToInventory(id);
-                }
-                if (loadedData.difficultyName == "easy")
-                    currentConfig = EASY_CONFIG;
-                else if (loadedData.difficultyName == "medium")
-                    currentConfig = MEDIUM_CONFIG;
-                else if (loadedData.difficultyName == "hard")
-                    currentConfig= HARD_CONFIG;
-                else {
-                    std::cerr << "Loading config Error\n";
-                    continue;
-                }
-                myPlayer.get()->setCurrentWeapon(getWeaponById(loadedData.currentWeaponId)); // importing current weapon
-                myPlayer.get()->setArmor(loadedData.armor);
-                myPlayer.get()->setLevel(loadedData.level);
-                myPlayer.get()->setMaxHp(loadedData.maxHp);
-                myPlayer.get()->setHp(loadedData.hp);
-                myPlayer.get()->AddXp(loadedData.playerXp);
-                myPlayer.get()->setMoney(loadedData.money);
-                myPlayer.get()->addKills(loadedData.kills);
-                myPlayer.get()->setName(loadedData.name);
-            }
-                break;
+            
+            break;
         default:
             cout << "Error! Try again!\n";
             break;
@@ -877,4 +852,36 @@ Weapon* GameManager::getWeaponById(int id) {
         }
     }
     return nullptr;
+}
+bool GameManager::loadData(SaveManager save) {
+    LoadingStats loadedData;
+    loadedData = save.Load();
+    if (!loadedData.isLoadingOk) {
+        return false;
+    }
+    else {
+        for (const int id : loadedData.inventory) { // importing inventory
+            myPlayer.get()->addWeaponToInventory(id);
+        }
+        if (loadedData.difficultyName == "easy")
+            currentConfig = EASY_CONFIG;
+        else if (loadedData.difficultyName == "medium")
+            currentConfig = MEDIUM_CONFIG;
+        else if (loadedData.difficultyName == "hard")
+            currentConfig = HARD_CONFIG;
+        else {
+            return false;
+        }
+        myPlayer = std::make_unique<Player>();
+        myPlayer.get()->setCurrentWeapon(getWeaponById(loadedData.currentWeaponId)); // importing current weapon
+        myPlayer.get()->setArmor(loadedData.armor);
+        myPlayer.get()->setLevel(loadedData.level);
+        myPlayer.get()->setMaxHp(loadedData.maxHp);
+        myPlayer.get()->setHp(loadedData.hp);
+        myPlayer.get()->AddXp(loadedData.playerXp);
+        myPlayer.get()->setMoney(loadedData.money);
+        myPlayer.get()->addKills(loadedData.kills);
+        myPlayer.get()->setName(loadedData.name);
+        return true;
+    }
 }

@@ -7,6 +7,8 @@
 #include <vector>
 #include <memory>
 
+
+class SaveManager;
 enum class DifficultyLevel {
     EASY,
     MEDIUM,
@@ -103,6 +105,7 @@ public:
     void openShop();
     void armorShop();
     void chooseDifficulty();
+    bool loadData(SaveManager save);
     Weapon* getWeaponById(int id);
 
 };
