@@ -124,45 +124,6 @@ bool GameManager::declareData() {
     }
 
 
-
-
-
-
-
-    
-    /*
-    // legacy code
-    Enemy rat = Enemy(EnemyIndex::Rat,"Rat", 25*currentConfig.enemyHpMultiplier, 5, 10, 10, 0, 10, 10, DifficultyLevel::EASY); // 0
-    Enemy spider = Enemy(EnemyIndex::Spider, "Spider", 50 * currentConfig.enemyHpMultiplier, 15, 25, 50, 0, 20, 20, DifficultyLevel::EASY);// 1
-    Enemy rogue = Enemy(EnemyIndex::Rogue, "Rogue", 75 * currentConfig.enemyHpMultiplier, 25, 35, 15, 0, 20, 20, DifficultyLevel::EASY);// 2
-    Enemy skeleton = Enemy(EnemyIndex::Skeleton, "Skeleton", 75 * currentConfig.enemyHpMultiplier, 20, 30, 60, 0, 30, 30, DifficultyLevel::EASY);// 3
-    Enemy zombie = Enemy(EnemyIndex::Zombie, "Zombie", 100 * currentConfig.enemyHpMultiplier, 20, 30, 15, 1, 30, 30, DifficultyLevel::EASY);// 4
-    Enemy goblin = Enemy(EnemyIndex::Goblin, "Goblin", 75 * currentConfig.enemyHpMultiplier, 30, 40, 10, 0, 50, 30, DifficultyLevel::EASY);// 5
-    Enemy barbarian = Enemy(EnemyIndex::Barbarian, "Barbarian", 100 * currentConfig.enemyHpMultiplier, 20, 40, 5, 1, 60, 50, DifficultyLevel::MEDIUM);// 6
-    Enemy bear = Enemy(EnemyIndex::Bear, "Bear", 75 * currentConfig.enemyHpMultiplier, 40, 70, 25, 2, 105, 75, DifficultyLevel::MEDIUM);// 7
-    Enemy juggernaut = Enemy(EnemyIndex::Juggernaut, "Juggernaut", 250 * currentConfig.enemyHpMultiplier, 15, 20, 10, 3, 100, 100, DifficultyLevel::MEDIUM);// 8
-    Enemy knight = Enemy(EnemyIndex::Knight, "Knight", 150 * currentConfig.enemyHpMultiplier, 40, 65, 25, 2, 150, 100, DifficultyLevel::HARD);// 9
-    Enemy dragon = Enemy(EnemyIndex::Dragon, "Dragon", 300 * currentConfig.enemyHpMultiplier, 30, 60, 35, 1, 200, 120, DifficultyLevel::HARD);// 10
-    Enemy demon = Enemy(EnemyIndex::Demon, "Demon", 400 * currentConfig.enemyHpMultiplier, 60, 100, 40, 1, 240, 200, DifficultyLevel::HARD);// 11
-    enemies = { rat, spider, rogue, skeleton, zombie, goblin, barbarian, bear, juggernaut, knight, dragon, demon };
-
-    //Weapon types
-    Weapon fists = Weapon(WeaponId::Fists,"Fists", 10, 20, 5, 0, 0, false); //0
-    Weapon knife = Weapon(WeaponId::Knife,"Knife", 20, 30, 5, 25, 1, false);//1
-    Weapon machete = Weapon(WeaponId::Machete, "Machete", 25, 35, 10, 85, 6, false);//2
-    Weapon axe = Weapon(WeaponId::Axe, "Axe", 35, 45, 35, 150, 7, false);//3
-    Weapon hammer = Weapon(WeaponId::Hammer, "Hammer", 20, 40, 33, 95, 7, false);//4
-    Weapon sword = Weapon(WeaponId::Sword, "Sword", 40, 55, 25, 200, 10, false);//5
-    Weapon bow = Weapon(WeaponId::Bow, "Bow", 25, 60, 65, 250, 15, false);//6
-    Weapon katana = Weapon(WeaponId::Katana, "Katana", 50, 75, 50, 400, 20, false);//7
-    Weapon shotgun = Weapon(WeaponId::Shotgun, "Shotgun", 30, 90, 1, 600, 25, false);//8
-    Weapon firestf = Weapon(WeaponId::FireStaff, "Fire staff", 50, 70, 50, 750, 25, false);//9
-    Weapon lightsaber = Weapon(WeaponId::LightSaber, "Light Saber", 67, 80, 25, 800, 25, false);//10
-    Weapon deadlystf = Weapon(WeaponId::DeadStaff, "Deadly staff", 50, 200, 67, 1500, 50, false);//11
-
-    weapons = { fists, knife, machete, axe, hammer, sword, bow, katana, shotgun, firestf, lightsaber, deadlystf };
-
-    */
     //Player types
     Player empty = Player(1, 0, getWeaponById(1), 0, "New character");
     Player bandit = Player(1, 50, getWeaponById(2), 0, "Bandit");
@@ -173,8 +134,10 @@ bool GameManager::declareData() {
 
     players = { empty, bandit, punchman, archer, lumberjack, robber };
 
+    updateEnemyCounts();
     return true;
-    /*
+
+        /*
         cout << currentConfig.easyNum << "\n";
         cout << currentConfig.medNum << "\n";
         cout << currentConfig.hardNum << "\n";
@@ -827,7 +790,7 @@ Weapon* GameManager::getWeaponById(int id) {
     }
     return nullptr;
 }
-bool GameManager::loadData(SaveManager save) {
+bool GameManager::loadData(SaveManager& save) {
     LoadingStats loadedData;
     loadedData = save.Load();
     if (!loadedData.isLoadingOk) {

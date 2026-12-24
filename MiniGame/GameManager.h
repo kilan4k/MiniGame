@@ -105,7 +105,7 @@ public:
     void openShop();
     void armorShop();
     void chooseDifficulty();
-    bool loadData(SaveManager save);
+    bool loadData(SaveManager& save);
     Weapon* getWeaponById(int id);
     void updateEnemyCounts();
 };

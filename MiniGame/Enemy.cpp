@@ -18,7 +18,9 @@ Enemy::Enemy() {
 	money = 1;
 }
 Enemy::Enemy(int id, string name, float maxHp, int minDamage, int maxDamage, short critChance, short armor, int money, int xpReward, DifficultyLevel difficulty)
-	: id(id), name(name), hp(maxHp),maxHp(maxHp), minDamage(minDamage),maxDamage(maxDamage),critChance(critChance),armor(armor),money(money), xpReward(xpReward), difficulty(difficulty)
+	:
+	Character(armor, money, maxHp, name),
+	id(id), minDamage(minDamage),maxDamage(maxDamage),critChance(critChance), xpReward(xpReward), difficulty(difficulty)
 {}
 const int Enemy::getId()const {
 	return id;
@@ -59,18 +61,10 @@ int Enemy::TakeDamage(int damage) {
 	return damage;
 }
 
-bool Enemy::isAlive() const{
-	return hp > 0;
-}
-std::string Enemy::getName()const { return name; }
-float Enemy::getHp()const { return hp; }
-float Enemy::getMaxHp()const { return maxHp; }
-void Enemy::setHp(int num) { hp = num; }
-void Enemy::setMaxHp(int num) { maxHp = num; }
+
 int Enemy::getMinDamage()const { return minDamage; }
 int Enemy::getMaxDamage()const { return maxDamage; }
 short Enemy::getCritChance()const { return critChance; }
-short Enemy::getArmor()const { return armor; }
 int Enemy::getMoney()const { return money; }
 int Enemy::getXpReward()const {
 	return xpReward;}

@@ -11,10 +11,10 @@
 using std::cout, std::cin, std::string, std::endl;
 
 Player::Player(int level, int money, Weapon* currentWeapon, short armor, std::string name)
-	:level(level), money(money), maxHp(getMaxHpFormula()), hp(getMaxHpFormula()), currentWeapon(currentWeapon), armor(armor), name(name)
-{
-	
-}
+	:
+	Character(armor, money, getMaxHpFormula(level), name),
+	level(level), currentWeapon(currentWeapon)
+{}
 std::pair<int, int> Player::CalculateDamage()const{
 	int minDamage = getMinDamage();
 	int maxDamage = getMaxDamage();
@@ -52,9 +52,7 @@ int Player::TakeDamage(int damage) {
 	hp -= damage<hp?damage:hp; // if dmg is greater than hp then u cry man
 	return damage;
 }
-bool Player::isAlive()const { // Checking if Player's alive
-	return hp > 0;
-}
+
 void Player::AddXp(int amount) { // Adding XP to a player, if levels up then reduces xp required for lvl in case they have xp for leveling up to few more levels
 	
 	playerXp += amount;
@@ -64,7 +62,7 @@ void Player::AddXp(int amount) { // Adding XP to a player, if levels up then red
 		std::cout << "\n[LEVEL] you leveled up to " << level << " level\n";
 		playerXp -= xpToNextLvl;
 		xpToNextLvl =getLevelXpFormula();
-		maxHp = getMaxHpFormula();
+		maxHp = getMaxHpFormula(level);
 		hp = hp + 10 > maxHp ? maxHp : hp+10;
 		cout << "HP: " << hp;
 		cout << "\nMax HP: " << maxHp;
@@ -176,19 +174,19 @@ void Player::HealPlayer(float healCostMultiplier) {
 
 
 std::set<int>& Player::getInventory() {
-	return inventory;
+	return inventory;	
 }
 const std::set<int>& Player::getInventory() const {
 	return inventory;
 }
 
-int Player::getMinDamage()const {
+int Player::getMinDamage()const{
 	return currentWeapon->getMinDMG() + (level * 2);
 }
-int Player::getMaxDamage()const {
+int Player::getMaxDamage()const{
 	return currentWeapon->getMaxDMG() + (level * 2);
 }
-int Player::getCritChance() const {
+short Player::getCritChance() const {
 	return currentWeapon->getCritChance();
 }
 int Player::getArmorPrice(short armorClass) const{
@@ -198,22 +196,12 @@ int Player::getArmorPrice(short armorClass) const{
 void Player::addWeaponToInventory(int id) {
 	inventory.emplace(id);
 }
-std::string Player::getName()const { return name; }
 void Player::setName(string sName) { name = sName; }
-float Player::getMaxHp()const { return maxHp; }
-void Player::setMaxHp(float num) {
-	maxHp = num;
-}
-void Player::setHp(float num) {
-	hp = num;
-}
-float Player::getHp()const { return hp; }
+
 Weapon* Player::getCurrentWeapon()const { return currentWeapon; }
 void Player::setCurrentWeapon(Weapon* weapon) {
 	currentWeapon = weapon;
 }
-short Player::getArmor()const { return armor; }
-void Player::setArmor(short num){ armor = num; }
 int Player::getLevel()const { return level; }
 void Player::setLevel(int num) {
 	level = num;
