@@ -1,6 +1,7 @@
 #include "Character.h"
 #include "functions.h"
 #include <cmath>
+#include <iostream>
 Character::Character(short armor, int money, float maxHp, std::string name) 
 	:
 	armor(armor),
@@ -43,3 +44,26 @@ std::string Character::getName()const { return name; }
 
 short Character::getArmor()const { return armor; }
 void Character::setArmor(short num) { armor = num; }
+
+
+void Character::Attack(Character& target) {
+	if (hp > 0) {
+
+		std::cout << "\n-------------------------------------------";
+		auto damageData = CalculateDamage();
+		int afterCritDamage = damageData.first;
+		int baseDamage = damageData.second;
+		bool isCrit = afterCritDamage > baseDamage; // if final damage > base damage => its a crit
+		int finalDamage = target.TakeDamage(afterCritDamage);
+		int blockedDamage = afterCritDamage - finalDamage;
+		std::cout << "\n[COMBAT, "<< toUpperString(getRoleName())<<"'S TURN] "<< getRoleName()<<" " << name << " attacks " << target.getName() << "\n";
+
+		std::cout << "--> Base damage: " << baseDamage << "\n";
+		if (isCrit) std::cout << "[CRITICAL DAMAGE]\n--> Damage after crit: " << afterCritDamage << "\n";
+		if (blockedDamage > 0) {
+			std::cout << "--> " << target.getName() << "'s armor (" << target.getArmor() << " class) blocked " << blockedDamage << " damage.\n";
+		}
+		std::cout << "--> Result: Dealt " << finalDamage << " damage leaving "<<toLowerString(target.getRoleName())<<" with " << target.getHp() << " HP.";
+		std::cout << "\n-------------------------------------------\n\n";
+	}
+}

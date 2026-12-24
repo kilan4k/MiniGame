@@ -37,12 +37,12 @@ public:
 	}
 
 	Player(int level, int money, Weapon* currentWeapon, short armor, std::string name); 
-	void Attack(class Enemy& target);
 	void AddXp(int amount);
 	void HealPlayer(float healCostMultiplier);
 	int getMinDamage()const override;
 	int getMaxDamage()const override;
 	short getCritChance()const override;
+	std::string getRoleName()const override;
 	int getArmorPrice(short armorClass)const;
 
 

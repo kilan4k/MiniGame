@@ -25,31 +25,11 @@ Enemy::Enemy(int id, string name, float maxHp, int minDamage, int maxDamage, sho
 const int Enemy::getId()const {
 	return id;
 }
-
-void Enemy::Attack(Player& target) {
-	if (hp > 0) {
-	std::cout << "\n-------------------------------------------";
-	auto damageData = CalculateDamage();
-	int afterCritDamage = damageData.first;
-	int baseDamage = damageData.second;
-	bool isCrit = afterCritDamage > baseDamage; // if final damage > base damage => its a crit
-	int finalDamage = target.TakeDamage(afterCritDamage);
-	int blockedDamage = afterCritDamage - finalDamage;
-	std::cout << "\n[COMBAT, ENEMY's TURN] Enemy " << name << " attacks Player " << target.getName()<< "\n";
-
-	std::cout << "--> Base damage: " << baseDamage << "\n";
-	if (isCrit) cout << "[CRITICAL DAMAGE]\n--> Damage after crit: " << afterCritDamage << "\n";
-	if (blockedDamage > 0) {
-		std::cout << "--> " << target.getName() << "'s armor (" << target.getArmor()<< " class) blocked " << blockedDamage << " damage.\n";
-	}
-	std::cout << "--> Result: Dealt " << finalDamage << " damage leaving player with " << target.getHp()<< " HP.";
-	std::cout << "\n-------------------------------------------\n\n";
-	}
-}
-
 int Enemy::getMinDamage()const { return minDamage; }
 int Enemy::getMaxDamage()const { return maxDamage; }
 short Enemy::getCritChance()const { return critChance; }
+std::string Enemy::getRoleName()const { return "Enemy"; }
+
 int Enemy::getMoney()const { return money; }
 int Enemy::getXpReward()const {
 	return xpReward;}

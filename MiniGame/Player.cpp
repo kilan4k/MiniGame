@@ -16,27 +16,7 @@ Player::Player(int level, int money, Weapon* currentWeapon, short armor, std::st
 	level(level), currentWeapon(currentWeapon)
 {}
 
-void Player::Attack(Enemy& target) {
-	if (hp > 0) {
 
-	std::cout << "\n-------------------------------------------";
-	auto damageData = CalculateDamage();
-	int afterCritDamage = damageData.first;
-	int baseDamage = damageData.second;
-	bool isCrit = afterCritDamage > baseDamage; // if final damage > base damage => its a crit
-	int finalDamage = target.TakeDamage(afterCritDamage);
-	int blockedDamage = afterCritDamage - finalDamage;
-	std::cout << "\n[COMBAT, PLAYER'S TURN] Player " << name << " attacks " << target.getName()<< "\n";
-	
-	std::cout << "--> Base damage: " << baseDamage << "\n";
-	if (isCrit) cout << "[CRITICAL DAMAGE]\n--> Damage after crit: "<<afterCritDamage<<"\n";
-	if (blockedDamage > 0) {
-		std::cout << "--> " << target.getName() << "'s armor (" << target.getArmor()<< " class) blocked " << blockedDamage << " damage.\n";
-	}
-	std::cout << "--> Result: Dealt " << finalDamage << " damage leaving enemy with " << target.getHp()<< " HP.";
-	std::cout << "\n-------------------------------------------\n\n";
-	}
-}
 
 void Player::AddXp(int amount) { // Adding XP to a player, if levels up then reduces xp required for lvl in case they have xp for leveling up to few more levels
 	
@@ -174,6 +154,7 @@ int Player::getMaxDamage()const{
 short Player::getCritChance() const {
 	return currentWeapon->getCritChance();
 }
+std::string Player::getRoleName()const { return "Player"; }
 int Player::getArmorPrice(short armorClass) const{
 	return armorClass * armorClass * 100;
 }

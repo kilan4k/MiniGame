@@ -18,10 +18,10 @@ public:
 	Enemy(int id, std::string name, float maxHp, int minDamage, int maxDamage, short critChance, short armor,int money,int xpReward, DifficultyLevel difficulty);
 	const int getId()const;
 
-	void Attack(class Player& target);
 	int getMinDamage()const override;
 	int getMaxDamage()const override;
 	short getCritChance()const override;
+	std::string getRoleName()const override;
 	int getMoney()const;
 	int getXpReward()const;
 	DifficultyLevel getDifficulty()const;

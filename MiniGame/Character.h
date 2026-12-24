@@ -34,9 +34,9 @@ public:
 	virtual int getMinDamage()const = 0;
 	virtual int getMaxDamage()const = 0;
 	virtual short getCritChance()const = 0;
+	virtual std::string getRoleName()const = 0;
 
-
-
+	void Attack(Character& target);
 
 
 };
