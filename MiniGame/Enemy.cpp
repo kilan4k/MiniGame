@@ -26,15 +26,7 @@ const int Enemy::getId()const {
 	return id;
 }
 
-std::pair<int, int> Enemy::CalculateDamage() const{
-	int baseDamage = getRandomNumber(minDamage, maxDamage);
-	bool getCrit = getRandomNumber(1,100) < critChance;
-	//cout << "Random Damage got: " << damage<<"\n";
-	int finalDamage = getCrit ? round((float)baseDamage * 1.5) : baseDamage; // damage after crit + 50% 
-	//cout << "Damage after critChance: " << damage<<"\n";
-	return { finalDamage, baseDamage };
-}
-void Enemy::Attack(class Player& target) {
+void Enemy::Attack(Player& target) {
 	if (hp > 0) {
 	std::cout << "\n-------------------------------------------";
 	auto damageData = CalculateDamage();
@@ -54,13 +46,6 @@ void Enemy::Attack(class Player& target) {
 	std::cout << "\n-------------------------------------------\n\n";
 	}
 }
-int Enemy::TakeDamage(int damage) {
-	damage = armor <= 4 ? damage - damage *(armorClassFormula(armor)): damage - damage * 4.0 / 5.0; // Damage reduces if there's armor. Can't be armor class greater than 4 tho
-	//cout << "Damage after armor: " << damage << "\n"; 
-	hp -= damage < hp ? damage : hp; // if dmg is greater than hp then u cry man
-	return damage;
-}
-
 
 int Enemy::getMinDamage()const { return minDamage; }
 int Enemy::getMaxDamage()const { return maxDamage; }

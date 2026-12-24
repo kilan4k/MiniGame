@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-
+#include <utility>
 class Character
 {
 
@@ -12,10 +12,17 @@ protected:
 	std::string name = "";
 	Character() = default;
 	Character(short armor, int money, float maxHp, std::string name);
+	
 public:
 	virtual ~Character() = default;
 
+	static constexpr double armorClassFormula(short armor) {
+		return static_cast<double>(armor) / 5.0;
+	}
+
 	bool isAlive()const;
+	std::pair<int, int>CalculateDamage()const;
+	int TakeDamage(int damage);
 	float getHp()const;
 	float getMaxHp()const;
 	void setHp(int num);

@@ -15,16 +15,7 @@ Player::Player(int level, int money, Weapon* currentWeapon, short armor, std::st
 	Character(armor, money, getMaxHpFormula(level), name),
 	level(level), currentWeapon(currentWeapon)
 {}
-std::pair<int, int> Player::CalculateDamage()const{
-	int minDamage = getMinDamage();
-	int maxDamage = getMaxDamage();
-	bool getCrit= getRandomNumber(1,100) < getCritChance();
-	int baseDamage = getRandomNumber(minDamage, maxDamage);
-	//cout << "Random Damage got: " << damage<<"\n";
-	int finalDamage= getCrit? round((float)baseDamage* 1.5) : baseDamage; // damage after crit + 50% 
-	//cout << "Damage after critChance: " << damage<<"\n";
-	return { finalDamage,baseDamage};
-}
+
 void Player::Attack(Enemy& target) {
 	if (hp > 0) {
 
@@ -45,12 +36,6 @@ void Player::Attack(Enemy& target) {
 	std::cout << "--> Result: Dealt " << finalDamage << " damage leaving enemy with " << target.getHp()<< " HP.";
 	std::cout << "\n-------------------------------------------\n\n";
 	}
-}
-int Player::TakeDamage(int damage) {
-	damage = armor <= 4 ? damage - damage * (armorClassFormula(armor)) : damage - damage * 4.0 / 5.0; // Damage reduces if there's armor. Can't be armor class greater than 4 tho
-	//cout << "Damage after armor: " << damage << "\n"; 
-	hp -= damage<hp?damage:hp; // if dmg is greater than hp then u cry man
-	return damage;
 }
 
 void Player::AddXp(int amount) { // Adding XP to a player, if levels up then reduces xp required for lvl in case they have xp for leveling up to few more levels

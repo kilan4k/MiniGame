@@ -1,6 +1,7 @@
 #include "GameManager.h"
 #include "Enemy.h"
 #include "functions.h"
+#include "Character.h"
 #include "Player.h"
 #include "Weapon.h"
 #include "SaveManager.h"
@@ -707,10 +708,10 @@ void GameManager::armorShop() {
     while (!isLeaving) {
         cout << "Your current Armor class is " << myPlayer->getArmor() << "\n";
         if (myPlayer->getArmor() > 0) {
-            cout << "Your armor reflects " << armorClassFormula(myPlayer->getArmor()) * 100 << "% damage\n";
+            cout << "Your armor reflects " << Character::armorClassFormula(myPlayer->getArmor()) * 100 << "% damage\n";
         }
         if (myPlayer->getArmor() < 4) {
-            cout << "To buy " << myPlayer->getArmor() + 1 << " armor class you have to spend " << myPlayer->getArmorPrice(myPlayer->getArmor() + 1) << "$ and it will reflect " << armorClassFormula(myPlayer->getArmor() + 1) * 100 << "% damage\n";
+            cout << "To buy " << myPlayer->getArmor() + 1 << " armor class you have to spend " << myPlayer->getArmorPrice(myPlayer->getArmor() + 1) << "$ and it will reflect " << Character::armorClassFormula(myPlayer->getArmor() + 1) * 100 << "% damage\n";
             if (myPlayer->getArmorPrice(myPlayer->getArmor() + 1) > myPlayer->getMoney()) {
                 cout << "You have not enough money to buy " << myPlayer->getArmor() + 1 << " armor class!\n";
                 isLeaving = true;
@@ -718,7 +719,7 @@ void GameManager::armorShop() {
             }
         }
         else {
-            cout << "You own max level of armor! It deflects " << armorClassFormula(myPlayer->getArmor()) * 100 << "% damage\n";
+            cout << "You own max level of armor! It deflects " << Character::armorClassFormula(myPlayer->getArmor()) * 100 << "% damage\n";
             isLeaving = true;
             continue;
         }

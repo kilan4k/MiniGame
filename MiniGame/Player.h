@@ -37,8 +37,6 @@ public:
 	}
 
 	Player(int level, int money, Weapon* currentWeapon, short armor, std::string name); 
-	std::pair<int, int>CalculateDamage()const;
-	int TakeDamage(int damage);
 	void Attack(class Enemy& target);
 	void AddXp(int amount);
 	void HealPlayer(float healCostMultiplier);
@@ -67,6 +65,3 @@ public:
 
 };
 
-constexpr double armorClassFormula(short armor) {
-	return static_cast<double>(armor) / 5.0;
-}
