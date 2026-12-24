@@ -42,7 +42,7 @@ struct DifficultyConfig {
     std::string difficultyName = "";
     DifficultyLevel currentDifficulty = DifficultyLevel::MEDIUM;
 };
-inline constexpr DifficultyConfig EASY_CONFIG = {
+inline const DifficultyConfig EASY_CONFIG = {
     .healCostMultiplier = 0.8f,
     .enemyHpMultiplier = 0.8f,
     .easyEnemyChance = 87,
@@ -51,7 +51,7 @@ inline constexpr DifficultyConfig EASY_CONFIG = {
     .difficultyName = "Easy",
     .currentDifficulty = DifficultyLevel::EASY
 };
-inline constexpr DifficultyConfig MEDIUM_CONFIG = {
+inline const DifficultyConfig MEDIUM_CONFIG = {
     .healCostMultiplier = 1.0f,
     .enemyHpMultiplier = 1.0f,
     .easyEnemyChance = 75,
@@ -60,7 +60,7 @@ inline constexpr DifficultyConfig MEDIUM_CONFIG = {
     .difficultyName = "Medium",
     .currentDifficulty = DifficultyLevel::MEDIUM
 };
-inline constexpr DifficultyConfig HARD_CONFIG = {
+inline const DifficultyConfig HARD_CONFIG = {
     .healCostMultiplier = 1.2f,
     .enemyHpMultiplier = 1.2f,
     .easyEnemyChance = 50,
@@ -105,7 +105,7 @@ public:
     void openShop();
     void armorShop();
     void chooseDifficulty();
-    bool loadData(SaveManager save);
+    bool loadData(SaveManager& save);
     Weapon* getWeaponById(int id);
     void updateEnemyCounts();
 };

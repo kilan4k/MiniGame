@@ -11,50 +11,13 @@
 using std::cout, std::cin, std::string, std::endl;
 
 Player::Player(int level, int money, Weapon* currentWeapon, short armor, std::string name)
-	:level(level), money(money), maxHp(getMaxHpFormula()), hp(getMaxHpFormula()), currentWeapon(currentWeapon), armor(armor), name(name)
-{
-	
-}
-std::pair<int, int> Player::CalculateDamage()const{
-	int minDamage = getMinDamage();
-	int maxDamage = getMaxDamage();
-	bool getCrit= getRandomNumber(1,100) < getCritChance();
-	int baseDamage = getRandomNumber(minDamage, maxDamage);
-	//cout << "Random Damage got: " << damage<<"\n";
-	int finalDamage= getCrit? round((float)baseDamage* 1.5) : baseDamage; // damage after crit + 50% 
-	//cout << "Damage after critChance: " << damage<<"\n";
-	return { finalDamage,baseDamage};
-}
-void Player::Attack(Enemy& target) {
-	if (hp > 0) {
+	:
+	Character(armor, money, getMaxHpFormula(level), name),
+	level(level), currentWeapon(currentWeapon)
+{}
 
-	std::cout << "\n-------------------------------------------";
-	auto damageData = CalculateDamage();
-	int afterCritDamage = damageData.first;
-	int baseDamage = damageData.second;
-	bool isCrit = afterCritDamage > baseDamage; // if final damage > base damage => its a crit
-	int finalDamage = target.TakeDamage(afterCritDamage);
-	int blockedDamage = afterCritDamage - finalDamage;
-	std::cout << "\n[COMBAT, PLAYER'S TURN] Player " << name << " attacks " << target.getName()<< "\n";
-	
-	std::cout << "--> Base damage: " << baseDamage << "\n";
-	if (isCrit) cout << "[CRITICAL DAMAGE]\n--> Damage after crit: "<<afterCritDamage<<"\n";
-	if (blockedDamage > 0) {
-		std::cout << "--> " << target.getName() << "'s armor (" << target.getArmor()<< " class) blocked " << blockedDamage << " damage.\n";
-	}
-	std::cout << "--> Result: Dealt " << finalDamage << " damage leaving enemy with " << target.getHp()<< " HP.";
-	std::cout << "\n-------------------------------------------\n\n";
-	}
-}
-int Player::TakeDamage(int damage) {
-	damage = armor <= 4 ? damage - damage * (armorClassFormula(armor)) : damage - damage * 4.0 / 5.0; // Damage reduces if there's armor. Can't be armor class greater than 4 tho
-	//cout << "Damage after armor: " << damage << "\n"; 
-	hp -= damage<hp?damage:hp; // if dmg is greater than hp then u cry man
-	return damage;
-}
-bool Player::isAlive()const { // Checking if Player's alive
-	return hp > 0;
-}
+
+
 void Player::AddXp(int amount) { // Adding XP to a player, if levels up then reduces xp required for lvl in case they have xp for leveling up to few more levels
 	
 	playerXp += amount;
@@ -64,7 +27,7 @@ void Player::AddXp(int amount) { // Adding XP to a player, if levels up then red
 		std::cout << "\n[LEVEL] you leveled up to " << level << " level\n";
 		playerXp -= xpToNextLvl;
 		xpToNextLvl =getLevelXpFormula();
-		maxHp = getMaxHpFormula();
+		maxHp = getMaxHpFormula(level);
 		hp = hp + 10 > maxHp ? maxHp : hp+10;
 		cout << "HP: " << hp;
 		cout << "\nMax HP: " << maxHp;
@@ -176,21 +139,22 @@ void Player::HealPlayer(float healCostMultiplier) {
 
 
 std::set<int>& Player::getInventory() {
-	return inventory;
+	return inventory;	
 }
 const std::set<int>& Player::getInventory() const {
 	return inventory;
 }
 
-int Player::getMinDamage()const {
+int Player::getMinDamage()const{
 	return currentWeapon->getMinDMG() + (level * 2);
 }
-int Player::getMaxDamage()const {
+int Player::getMaxDamage()const{
 	return currentWeapon->getMaxDMG() + (level * 2);
 }
-int Player::getCritChance() const {
+short Player::getCritChance() const {
 	return currentWeapon->getCritChance();
 }
+std::string Player::getRoleName()const { return "Player"; }
 int Player::getArmorPrice(short armorClass) const{
 	return armorClass * armorClass * 100;
 }
@@ -198,22 +162,12 @@ int Player::getArmorPrice(short armorClass) const{
 void Player::addWeaponToInventory(int id) {
 	inventory.emplace(id);
 }
-std::string Player::getName()const { return name; }
 void Player::setName(string sName) { name = sName; }
-float Player::getMaxHp()const { return maxHp; }
-void Player::setMaxHp(float num) {
-	maxHp = num;
-}
-void Player::setHp(float num) {
-	hp = num;
-}
-float Player::getHp()const { return hp; }
+
 Weapon* Player::getCurrentWeapon()const { return currentWeapon; }
 void Player::setCurrentWeapon(Weapon* weapon) {
 	currentWeapon = weapon;
 }
-short Player::getArmor()const { return armor; }
-void Player::setArmor(short num){ armor = num; }
 int Player::getLevel()const { return level; }
 void Player::setLevel(int num) {
 	level = num;
